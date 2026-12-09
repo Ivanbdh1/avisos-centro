@@ -107,4 +107,25 @@ describe('AvisosService', () => {
     expect(diasHasta('2027-01-02', '2026-12-30')).toBe(3);
     expect(diasHasta('2026-03-30', '2026-03-27')).toBe(3); // semana del cambio de hora
   });
+
+  it('editar cambia solo ese aviso y se guarda; borrar lo quita junto con sus leídos', async () => {
+    const carga = servicio.cargarDatos();
+    responderJson(true);
+    await carga;
+    servicio.marcarLeido(7, 2);
+    servicio.marcarLeido(7, 3);
+
+    servicio.editarAviso({ ...avisosDePrueba[1], titulo: 'Reciente editado', urgente: true });
+    expect(servicio.avisos().find((a) => a.id === 2)?.titulo).toBe('Reciente editado');
+    expect(servicio.avisos().find((a) => a.id === 1)?.titulo).toBe('Antiguo'); // los demás no cambian
+    expect(servicio.avisos().length).toBe(3);
+
+    servicio.borrarAviso(2);
+    expect(servicio.avisos().map((a) => a.id)).toEqual([1, 3]);
+    expect(servicio.estaLeido(7, 2)).toBe(false); // su marca de leído también se borró
+    expect(servicio.estaLeido(7, 3)).toBe(true);
+
+    crearServicio(); // "recargar"
+    expect(JSON.parse(localStorage.getItem('avisoscentro.avisos')!).length).toBe(2);
+  });
 });

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Aviso, ETIQUETAS_TIPO } from '../../models/aviso';
 import { Icono } from '../icono/icono.component';
 
@@ -17,6 +17,12 @@ export class TarjetaAviso {
   readonly leido = input(false); // el usuario ya lo ha marcado como leído
   readonly puedeMarcarLeido = input(false); // solo el alumnado ve el botón
   readonly alMarcarLeido = output<number>(); // avisa a la página con el id del aviso
+  readonly puedeGestionar = input(false); // el profesor autor ve Editar y Borrar
+  readonly alEditar = output<number>();
+  readonly alBorrar = output<number>();
+
+  // Para borrar hay que confirmarlo en la propia tarjeta
+  protected readonly confirmandoBorrado = signal(false);
 
   // Texto del tipo ("Cambio de aula", "Examen"...)
   etiquetaTipo(): string {

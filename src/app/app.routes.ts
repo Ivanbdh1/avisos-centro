@@ -11,5 +11,6 @@ export const routes: Routes = [
   { path: '', component: ListaAvisos, canActivate: [sesionGuard] }, // sin usuario va a /entrar
   { path: 'proximas-fechas', component: ProximasFechas, canActivate: [sesionGuard] },
   { path: 'publicar-aviso', component: PublicarAviso, canActivate: [profesorGuard] }, // solo profesorado
+  { path: 'editar-aviso/:id', component: PublicarAviso, canActivate: [profesorGuard] }, // el mismo formulario, para editar
   { path: '**', redirectTo: '' }, // cualquier ruta desconocida vuelve a la lista
 ];

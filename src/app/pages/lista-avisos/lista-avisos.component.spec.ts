@@ -134,4 +134,35 @@ describe('ListaAvisos', () => {
     expect(html.querySelector('.contador')).toBeNull();
     expect(html.querySelector('.boton-leido')).toBeNull();
   });
+
+  it('el profesor ve Editar y Borrar solo en sus avisos y puede borrar uno', async () => {
+    httpMock.expectOne('datos/modulos.json').flush([]);
+    httpMock.expectOne('datos/usuarios.json').flush(usuariosDePrueba);
+    httpMock.expectOne('datos/avisos.json').flush([
+      { ...avisosDePrueba[0], id: 1, titulo: 'Mío', idAutor: 1 },
+      { ...avisosDePrueba[1], id: 2, titulo: 'De otro profe', idAutor: 99 },
+    ]);
+    await esperarCarga();
+    TestBed.inject(SesionService).entrar(usuariosDePrueba[0] as Usuario); // el profesor con id 1
+    await fixture.whenStable();
+    const html = fixture.nativeElement as HTMLElement;
+
+    const conBotones = [...html.querySelectorAll('app-tarjeta-aviso')].filter((t) => t.querySelector('.gestion'));
+    expect(conBotones.length).toBe(1);
+    expect(conBotones[0].querySelector('h3')?.textContent).toBe('Mío');
+
+    const botones = [...conBotones[0].querySelectorAll<HTMLButtonElement>('.gestion button')];
+    botones.find((b) => b.textContent?.includes('Borrar'))!.click();
+    await fixture.whenStable();
+    [...html.querySelectorAll<HTMLButtonElement>('.gestion button')].find((b) => b.textContent?.includes('Sí, borrar'))!.click();
+    await fixture.whenStable();
+    expect(titulosPintados()).toEqual(['De otro profe']);
+  });
+
+  it('el alumnado nunca ve Editar ni Borrar', async () => {
+    await cargarDatosDePrueba();
+    TestBed.inject(SesionService).entrar(usuariosDePrueba[1] as Usuario);
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.gestion')).toBeNull();
+  });
 });

@@ -1,7 +1,8 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FiltroAvisos } from '../../components/filtro-avisos/filtro-avisos.component';
 import { TarjetaAviso } from '../../components/tarjeta-aviso/tarjeta-aviso.component';
-import { TipoAviso } from '../../models/aviso';
+import { Aviso, TipoAviso } from '../../models/aviso';
 import { AvisosService } from '../../services/avisos.service';
 import { SesionService } from '../../services/sesion.service';
 
@@ -15,6 +16,7 @@ import { SesionService } from '../../services/sesion.service';
 export class ListaAvisos implements OnInit {
   protected readonly avisosService = inject(AvisosService);
   protected readonly sesion = inject(SesionService);
+  private router = inject(Router);
 
   // Filtros elegidos (null = sin filtrar)
   protected readonly moduloElegido = signal<number | null>(null);
@@ -55,6 +57,20 @@ export class ListaAvisos implements OnInit {
     if (usuario) {
       this.avisosService.marcarLeido(usuario.id, idAviso);
     }
+  }
+
+  // El profesor solo puede editar y borrar los avisos que ha publicado él
+  puedeGestionar(aviso: Aviso): boolean {
+    const usuario = this.sesion.usuario();
+    return !!usuario && usuario.rol === 'profesor' && aviso.idAutor === usuario.id;
+  }
+
+  editar(idAviso: number): void {
+    this.router.navigate(['/editar-aviso', idAviso]);
+  }
+
+  borrar(idAviso: number): void {
+    this.avisosService.borrarAviso(idAviso);
   }
 
   // Deja la lista sin filtros

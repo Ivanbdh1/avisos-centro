@@ -51,8 +51,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T13. (H2) Crear la página `publicar-aviso` con formulario para que el profesor publique un aviso.
   - Aceptación: con rol profesor se publica un aviso con título, descripción, tipo y módulo (y fecha si es entrega o examen) y aparece el primero en la lista; con rol alumno la página no está disponible; los campos vacíos muestran error.
   - Comprobado: en el navegador como Hugo (alumno) `/publicar-aviso` redirige a la lista y no hay enlace; como Marta (profesora) el formulario vacío da 3 errores junto a cada campo (título, descripción, tipo) con resumen "hay 3 campos con errores"; al elegir un tipo sale el módulo y la fecha solo en entrega/examen; publicado "Aviso de prueba: laboratorio 3" (cambio de aula, urgente, módulo DWES) aparece el primero con su autora (17 avisos); 0 errores en consola; pruebas del formulario, de profesor.guard y de la cabecera; `ng test --no-watch` (51 pruebas) y `ng build` pasan.
-- [ ] T14. (H2) Permitir al profesor editar y borrar sus propios avisos.
+- [x] T14. (H2) Permitir al profesor editar y borrar sus propios avisos.
   - Aceptación: el profesor ve "Editar" y "Borrar" solo en sus avisos; editar cambia el aviso en la lista; borrar lo quita; el alumno no ve esos botones.
+  - Comprobado: en el navegador como Marta (profesora): Editar/Borrar solo en sus 10 avisos (9 del JSON + el de prueba) y en ninguno de Javier; Editar abre `/editar-aviso/17` con el formulario relleno y "Guardar cambios", el cambio aparece en la lista sin duplicar (17); Borrar pide confirmación, Cancelar no borra y "Sí, borrar" lo quita (17→16, también de localStorage); como Lucía (alumna) no hay botones y `/editar-aviso/1` la devuelve a la lista; 0 errores en consola; `ng test --no-watch` (57 pruebas) y `ng build` pasan.
 
 ## Fase 4. Diseño
 

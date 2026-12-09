@@ -31,3 +31,4 @@ firma esa tarea (se rota entre los 5 integrantes).
 
 ## Sesión 5 · 2026-12-09 · Publicar y editar avisos, diseño y cierre (T13 a T18)
 - T13: página `publicar-aviso` (formulario con signals + `ngModel`), `profesor.guard` y enlace "Publicar aviso" solo para profesorado. La primera prueba de la cabecera para el alumnado era floja (usaba un usuario inexistente y solo comprobaba que no había menú); se reescribió con un alumno real para comprobar de verdad que no ve el enlace.
+- T14: `editarAviso` y `borrarAviso` en el servicio; botones Editar y Borrar (con confirmación dentro de la tarjeta, sin `confirm()`) solo en los avisos propios del profesor; el formulario de publicar sirve también para editar en `/editar-aviso/:id`. **Fallo del agente (proceso):** el primer script que escribió el modo edición se rompió por un lío de comillas y no escribió nada; se detectó por el error de `node` y se reescribió el archivo entero con un `heredoc`. Sin consecuencias en el código.
