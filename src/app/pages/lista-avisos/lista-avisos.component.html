@@ -1,7 +1,14 @@
 <section class="pagina">
-  <header class="cabecera-pagina">
-    <h1>Avisos del centro</h1>
+  <header class="hero">
+    <p class="sobretitulo">Tablón digital del instituto</p>
+    <h1>Avisos del <span class="resaltado">centro</span></h1>
     <p class="subtitulo">Todo lo importante del instituto, en un solo sitio y ordenado por fecha.</p>
+    @if (avisosService.cargado()) {
+      <ul class="cifras">
+        <li><strong>{{ avisosService.avisos().length }}</strong> avisos</li>
+        <li class="cifra-urgente"><strong>{{ urgentes() }}</strong> {{ urgentes() === 1 ? 'urgente' : 'urgentes' }}</li>
+      </ul>
+    }
   </header>
 
   @if (avisosService.errorCarga()) {
@@ -38,9 +45,10 @@
       </div>
     }
 
+    <h2 class="solo-lectores">Lista de avisos</h2>
     <ul class="lista">
       @for (aviso of avisosFiltrados(); track aviso.id) {
-        <li>
+        <li class="entrada">
           <app-tarjeta-aviso
             [aviso]="aviso"
             [nombreModulo]="nombreModulo(aviso.idModulo)"

@@ -68,3 +68,24 @@
 .rol {
   font-size: 0.875rem;
 }
+
+/* Diseño pop (T15): franjas diagonales en la cabecera y logotipo que se inclina */
+.cabecera {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 14px, transparent 14px 28px);
+}
+
+.logo app-icono {
+  box-shadow: 3px 3px 0 var(--naranja);
+  transform: rotate(-6deg);
+  transition: transform 0.2s;
+}
+
+.logo:hover app-icono,
+.logo:focus-visible app-icono {
+  transform: rotate(6deg) scale(1.08);
+}
+
+/* En la cabecera oscura el foco es naranja (6,7:1 sobre azul noche) */
+.cabecera :focus-visible {
+  outline-color: var(--naranja);
+}

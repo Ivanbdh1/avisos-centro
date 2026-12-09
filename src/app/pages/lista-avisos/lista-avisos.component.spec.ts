@@ -165,4 +165,19 @@ describe('ListaAvisos', () => {
     await fixture.whenStable();
     expect((fixture.nativeElement as HTMLElement).querySelector('.gestion')).toBeNull();
   });
+
+  it('la portada enseña cuántos avisos hay y cuántos son urgentes', async () => {
+    await cargarDatosDePrueba();
+    const cifras = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.cifras li')].map((c) => c.textContent?.replace(/\s+/g, ' ').trim());
+    expect(cifras).toEqual(['3 avisos', '0 urgentes']); // en los datos de prueba no hay urgentes
+  });
+
+  it('los encabezados siguen un orden correcto: h1, luego h2 y luego h3 (sin saltos)', async () => {
+    await cargarDatosDePrueba();
+    const niveles = [...(fixture.nativeElement as HTMLElement).querySelectorAll('h1, h2, h3')].map((h) => Number(h.tagName[1]));
+    expect(niveles.filter((n) => n === 1).length).toBe(1); // un solo h1
+    for (let i = 1; i < niveles.length; i++) {
+      expect(niveles[i] - niveles[i - 1]).toBeLessThanOrEqual(1); // nunca se salta un nivel
+    }
+  });
 });

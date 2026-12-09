@@ -102,9 +102,9 @@ a {
   font-weight: 600;
 }
 
-/* El foco siempre se ve (accesibilidad con teclado) */
+/* El foco siempre se ve (accesibilidad con teclado). Azul noche: contraste 15:1 con el fondo claro */
 :focus-visible {
-  outline: 4px solid var(--naranja);
+  outline: 3px solid var(--noche);
   outline-offset: 3px;
 }
 
@@ -171,4 +171,106 @@ a {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ===== Diseño "tablón de avisos pop" (tarea T15) ===== */
+
+/* Formas de colores detrás de todo el contenido (decoración) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 100% 0, rgba(242, 140, 40, 0.22) 0 200px, transparent 201px),
+    radial-gradient(circle at 0 100%, rgba(29, 78, 137, 0.16) 0 240px, transparent 241px),
+    radial-gradient(circle at 92% 88%, rgba(162, 31, 92, 0.1) 0 110px, transparent 111px);
+}
+
+/* Portada de cada pantalla: frase pequeña, título grande y cifras */
+.hero {
+  margin-bottom: 1.75rem;
+}
+
+.sobretitulo {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.85rem;
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background: var(--noche);
+  border-radius: 999px;
+  transform: rotate(-1.5deg);
+}
+
+/* Palabra resaltada como con un rotulador naranja */
+.resaltado {
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 55%, var(--naranja) 55% 92%, transparent 92%);
+}
+
+/* Pegatinas con cifras */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cifras li {
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 12px;
+  box-shadow: var(--sombra-pequena);
+}
+
+.cifras li:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+.cifras li:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.cifras strong {
+  font: 800 1.5rem var(--fuente-titulos);
+}
+
+.cifras .cifra-urgente {
+  color: var(--blanco);
+  background: var(--urgente);
+}
+
+/* Entrada escalonada de las tarjetas (se anula con prefers-reduced-motion) */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-1deg);
+  }
+}
+
+.entrada {
+  animation: aparecer 0.5s ease backwards;
+}
+.entrada:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.entrada:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.entrada:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.entrada:nth-child(5) {
+  animation-delay: 0.24s;
+}
+.entrada:nth-child(n + 6) {
+  animation-delay: 0.3s;
 }

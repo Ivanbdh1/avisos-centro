@@ -1,8 +1,11 @@
 <section class="pagina">
-  <h1>{{ original() ? 'Editar aviso' : 'Publicar un aviso' }}</h1>
-  <p class="subtitulo">
-    {{ original() ? 'Cambia lo que haga falta: el alumnado verá el aviso actualizado.' : 'Escríbelo una vez y todo el alumnado lo verá a la vez en su lista.' }}
-  </p>
+  <header class="hero">
+    <p class="sobretitulo">Zona del profesorado</p>
+    <h1>{{ original() ? 'Editar aviso' : 'Publicar un aviso' }}</h1>
+    <p class="subtitulo">
+      {{ original() ? 'Cambia lo que haga falta: el alumnado verá el aviso actualizado.' : 'Escríbelo una vez y todo el alumnado lo verá a la vez en su lista.' }}
+    </p>
+  </header>
 
   <form class="formulario caja-pop" novalidate (ngSubmit)="enviar()">
     @if (intentado() && numeroErrores() > 0) {

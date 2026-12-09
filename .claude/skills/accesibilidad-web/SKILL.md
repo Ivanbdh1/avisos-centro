@@ -27,3 +27,9 @@ Al terminar, escribe en la línea `Comprobado:` del plan qué puntos de la lista
 - **Texto partido en varios elementos:** Angular elimina los espacios que hay *entre* elementos hermanos. `<span>Faltan</span><strong>5</strong><span>días</span>` se lee y se copia como "Faltan5días".
   Escribe las frases seguidas dentro de un mismo elemento: `Faltan <strong>5</strong> días`. Así también las lee bien un lector de pantalla.
 - Comprueba estos casos con una prueba que mire `textContent` (normalizando espacios), no solo con la vista.
+
+## Aprendido en el proyecto (T16)
+- **Script de contraste:** `node .claude/skills/accesibilidad-web/contraste.js` calcula el contraste de todas las combinaciones de la paleta. Si añades un color, añade su fila al script y ejecútalo.
+- **El foco también tiene mínimo 3:1** (no texto). Un anillo naranja sobre el fondo claro da 2,29:1 y no vale; en AvisosCentro es azul noche (y naranja solo sobre la cabecera oscura).
+- **Encabezados sin saltos:** de `h1` se pasa a `h2` y de `h2` a `h3`. Si no hay un `h2` visible, pon uno con la clase `solo-lectores`.
+- **Desbordamiento:** mide con `documentElement.clientWidth` (no `innerWidth`) y mira una captura a 360 px. Un `select` con textos largos dentro de una rejilla de una columna `auto` la ensancha: usa `grid-template-columns: minmax(0, 1fr)` y `min-width: 0`.

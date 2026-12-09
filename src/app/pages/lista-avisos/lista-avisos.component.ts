@@ -31,6 +31,9 @@ export class ListaAvisos implements OnInit {
     }),
   );
 
+  // Cuántos avisos urgentes hay
+  protected readonly urgentes = computed(() => this.avisosService.avisos().filter((a) => a.urgente).length);
+
   // Cuántos avisos (de todos) le quedan por leer al usuario actual
   protected readonly sinLeer = computed(() => {
     const usuario = this.sesion.usuario();

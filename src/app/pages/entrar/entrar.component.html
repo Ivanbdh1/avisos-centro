@@ -1,8 +1,11 @@
 <section class="pagina">
-  <h1>¿Quién eres?</h1>
-  <p class="subtitulo">
-    Elige un usuario de ejemplo para entrar. Esta versión no tiene contraseñas y todos los datos son inventados.
-  </p>
+  <header class="hero">
+    <p class="sobretitulo">Bienvenido a AvisosCentro</p>
+    <h1>¿Quién <span class="resaltado">eres</span>?</h1>
+    <p class="subtitulo">
+      Elige un usuario de ejemplo para entrar. Esta versión no tiene contraseñas y todos los datos son inventados.
+    </p>
+  </header>
 
   @if (avisosService.errorCarga()) {
     <p class="mensaje caja-pop" role="alert">No se han podido cargar los usuarios. Recarga la página.</p>
@@ -12,7 +15,7 @@
         <h2 id="titulo-alumnos">Alumnado</h2>
         <ul class="usuarios">
           @for (usuario of alumnos(); track usuario.id) {
-            <li>
+            <li class="entrada">
               <button type="button" class="usuario caja-pop alumno" (click)="elegir(usuario)">
                 <span class="avatar" aria-hidden="true">{{ iniciales(usuario.nombre) }}</span>
                 <span class="texto">
@@ -29,7 +32,7 @@
         <h2 id="titulo-profesores">Profesorado</h2>
         <ul class="usuarios">
           @for (usuario of profesores(); track usuario.id) {
-            <li>
+            <li class="entrada">
               <button type="button" class="usuario caja-pop profesor" (click)="elegir(usuario)">
                 <span class="avatar" aria-hidden="true">{{ iniciales(usuario.nombre) }}</span>
                 <span class="texto">

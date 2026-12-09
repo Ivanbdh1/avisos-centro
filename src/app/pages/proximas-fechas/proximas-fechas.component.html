@@ -1,6 +1,9 @@
 <section class="pagina">
-  <h1>Próximas fechas</h1>
-  <p class="subtitulo">Las entregas y exámenes que tienes por delante, de la fecha más cercana a la más lejana.</p>
+  <header class="hero">
+    <p class="sobretitulo">Que no se te pase ninguna</p>
+    <h1>Próximas <span class="resaltado">fechas</span></h1>
+    <p class="subtitulo">Las entregas y exámenes que tienes por delante, de la fecha más cercana a la más lejana.</p>
+  </header>
 
   @if (avisosService.errorCarga()) {
     <p class="mensaje caja-pop" role="alert">
@@ -14,7 +17,7 @@
     <ol class="lista">
       @for (aviso of proximas(); track aviso.id) {
         <li
-          class="ticket caja-pop"
+          class="ticket caja-pop entrada"
           [style.--color-tipo]="'var(--tipo-' + aviso.tipo + ')'"
           [style.--tinte-tipo]="'var(--tinte-' + aviso.tipo + ')'"
         >
