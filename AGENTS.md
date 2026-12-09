@@ -230,4 +230,6 @@ Documentación de las skills usadas y su efecto: `SKILLS.md`.
 
 ## Reglas añadidas tras fallos del agente
 
-_(Se rellena durante el desarrollo. Cada regla: qué falló, qué regla se añadió y en qué tarea.)_
+_Cada regla: qué falló, qué regla se añadió y en qué tarea._
+
+- **Regla 13 (T2).** En T2 el agente hizo el commit aunque el comprobador de tipos (`tsc`) había dado error, porque los comandos de comprobación y de commit iban en líneas separadas. **Regla:** encadena siempre las comprobaciones con `&&` (`ng test --no-watch && ng build && git commit …`) y no hagas commit si alguna falla. Además, `ng build` solo compila lo que se importa: un archivo nuevo que aún no usa nadie hay que comprobarlo aparte (`npx tsc --noEmit --strict --ignoreConfig <archivos>`).
