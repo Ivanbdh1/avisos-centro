@@ -18,6 +18,15 @@ export function fechaHoy(): string {
   return `${hoy.getFullYear()}-${mes}-${dia}`;
 }
 
+// Días que faltan desde hoy hasta una fecha AAAA-MM-DD (0 = hoy, negativo = ya pasó)
+export function diasHasta(fecha: string, hoy: string = fechaHoy()): number {
+  const [anio, mes, dia] = fecha.split('-').map(Number);
+  const [anioHoy, mesHoy, diaHoy] = hoy.split('-').map(Number);
+  // Date.UTC evita errores por el cambio de hora de invierno/verano
+  const milisegundos = Date.UTC(anio, mes - 1, dia) - Date.UTC(anioHoy, mesHoy - 1, diaHoy);
+  return Math.round(milisegundos / 86400000);
+}
+
 // Lee del navegador los avisos que cada usuario ha marcado como leídos
 function leerLeidosGuardados(): AvisoLeido[] {
   const guardados = localStorage.getItem(CLAVE_LEIDOS);

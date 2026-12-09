@@ -1,0 +1,52 @@
+<section class="pagina">
+  <h1>Próximas fechas</h1>
+  <p class="subtitulo">Las entregas y exámenes que tienes por delante, de la fecha más cercana a la más lejana.</p>
+
+  @if (avisosService.errorCarga()) {
+    <p class="mensaje caja-pop" role="alert">
+      No se han podido cargar los avisos. Recarga la página; si sigue fallando, avisa al equipo.
+    </p>
+  } @else if (!avisosService.cargado()) {
+    <p class="mensaje caja-pop" role="status">Cargando fechas…</p>
+  } @else if (proximas().length === 0) {
+    <p class="mensaje caja-pop">No hay entregas ni exámenes pendientes. ¡A disfrutar!</p>
+  } @else {
+    <ol class="lista">
+      @for (aviso of proximas(); track aviso.id) {
+        <li
+          class="ticket caja-pop"
+          [style.--color-tipo]="'var(--tipo-' + aviso.tipo + ')'"
+          [style.--tinte-tipo]="'var(--tinte-' + aviso.tipo + ')'"
+        >
+          <!-- Cuenta atrás: Hoy, Mañana o Faltan N días. Pronto (2 días o menos) en rojo -->
+          <p class="cuenta" [class.pronto]="dias(aviso) <= 2">
+            @if (dias(aviso) === 0) {
+              <strong class="palabra">Hoy</strong>
+            } @else if (dias(aviso) === 1) {
+              <strong class="palabra">Mañana</strong>
+            } @else {
+              <!-- Frase seguida (con espacios) para que también la lea bien un lector de pantalla -->
+              Faltan <strong class="numero">{{ dias(aviso) }}</strong> días
+            }
+          </p>
+
+          <div class="info">
+            <p class="etiqueta">
+              <app-icono [nombre]="aviso.tipo" [tamano]="20" />
+              {{ etiquetas[aviso.tipo] }}
+            </p>
+            <h2>{{ aviso.titulo }}</h2>
+            <p class="datos">
+              <app-icono nombre="calendario" [tamano]="18" />
+              {{ aviso.fechaEvento | date: "EEEE d 'de' MMMM 'de' y" }}
+            </p>
+            <p class="datos">
+              <app-icono nombre="modulo" [tamano]="18" />
+              {{ nombreModulo(aviso.idModulo) }}
+            </p>
+          </div>
+        </li>
+      }
+    </ol>
+  }
+</section>

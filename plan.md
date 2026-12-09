@@ -45,8 +45,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T11. (H5) Marcar avisos como leídos y mostrar cuántos quedan sin leer.
   - Aceptación: al pulsar "Marcar como leído" la tarjeta cambia de aspecto, el contador baja en 1 y sigue así tras recargar; cada alumno tiene sus propios leídos.
   - Comprobado: en el navegador como Lucía (alumna): contador "Te quedan 16 avisos sin leer" → al pulsar "Marcar como leído" baja a 15, la tarjeta pasa a fondo blanco con "Leído" y el botón desaparece; tras recargar sigue en 15 (localStorage `avisoscentro.leidos`); como Hugo (otro alumno) siguen 16 sin leer; el profesorado no ve botones ni contador (prueba); 0 errores en consola; `ng test --no-watch` (39 pruebas) y `ng build` pasan.
-- [ ] T12. (H4) Crear la página `proximas-fechas` con entregas y exámenes futuros y los días que quedan.
+- [x] T12. (H4) Crear la página `proximas-fechas` con entregas y exámenes futuros y los días que quedan.
   - Aceptación: solo salen avisos `entrega` y `examen` con fecha de hoy o posterior, ordenados por fecha, con texto "Faltan N días", "Mañana" u "Hoy".
+  - Comprobado: en el navegador `/proximas-fechas` muestra las 8 entregas y exámenes del JSON de hoy en adelante, ordenados (Faltan 2, 3, 7, 9, 12, 14, 34 y 36 días); las de 2 días o menos en rojo; las pasadas y los avisos que no son entrega/examen no salen (prueba con fechas relativas a hoy: Hoy, Mañana, Faltan 5 días); enlace "Próximas fechas" en la cabecera; 0 errores en consola; `ng test --no-watch` (43 pruebas) y `ng build` pasan.
 - [ ] T13. (H2) Crear la página `publicar-aviso` con formulario para que el profesor publique un aviso.
   - Aceptación: con rol profesor se publica un aviso con título, descripción, tipo y módulo (y fecha si es entrega o examen) y aparece el primero en la lista; con rol alumno la página no está disponible; los campos vacíos muestran error.
 - [ ] T14. (H2) Permitir al profesor editar y borrar sus propios avisos.
