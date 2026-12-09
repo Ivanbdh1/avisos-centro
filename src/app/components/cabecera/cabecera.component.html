@@ -8,6 +8,9 @@
     <nav class="menu" aria-label="Principal">
       <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Avisos</a>
       <a routerLink="/proximas-fechas" routerLinkActive="activo">Próximas fechas</a>
+      @if (sesion.esProfesor()) {
+        <a routerLink="/publicar-aviso" routerLinkActive="activo">Publicar aviso</a>
+      }
     </nav>
 
     <div class="usuario">

@@ -1,0 +1,81 @@
+.pagina {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.subtitulo {
+  font-size: 1.125rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--noche);
+}
+
+input[type='text'],
+input[type='date'],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: 500 1rem var(--fuente-texto);
+  color: var(--texto);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 12px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Campo con error: borde rojo (y además hay un texto de error debajo) */
+[aria-invalid='true'] {
+  border-color: var(--urgente);
+  box-shadow: 0 0 0 2px var(--urgente);
+}
+
+.error {
+  margin: 0;
+  font-weight: 700;
+  color: var(--urgente);
+}
+
+.resumen-errores {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--blanco);
+  background: var(--urgente);
+  border: var(--borde);
+  border-radius: 12px;
+}
+
+/* Casilla grande: toda la fila se puede pulsar (mínimo 44 px) */
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.casilla input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--urgente);
+}

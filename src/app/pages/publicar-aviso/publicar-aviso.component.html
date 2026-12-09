@@ -1,0 +1,110 @@
+<section class="pagina">
+  <h1>Publicar un aviso</h1>
+  <p class="subtitulo">Escríbelo una vez y todo el alumnado lo verá a la vez en su lista.</p>
+
+  <form class="formulario caja-pop" novalidate (ngSubmit)="publicar()">
+    @if (intentado() && numeroErrores() > 0) {
+      <p class="resumen-errores" role="alert">
+        Revisa el formulario: hay {{ numeroErrores() }} {{ numeroErrores() === 1 ? 'campo' : 'campos' }} con errores.
+      </p>
+    }
+
+    <div class="campo">
+      <label for="titulo">Título</label>
+      <input
+        id="titulo"
+        name="titulo"
+        type="text"
+        maxlength="80"
+        autocomplete="off"
+        [(ngModel)]="titulo"
+        [attr.aria-invalid]="intentado() && errores().titulo ? 'true' : null"
+        [attr.aria-describedby]="intentado() && errores().titulo ? 'error-titulo' : null"
+      />
+      @if (intentado() && errores().titulo) {
+        <p id="error-titulo" class="error">{{ errores().titulo }}</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción</label>
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        rows="4"
+        maxlength="300"
+        [(ngModel)]="descripcion"
+        [attr.aria-invalid]="intentado() && errores().descripcion ? 'true' : null"
+        [attr.aria-describedby]="intentado() && errores().descripcion ? 'error-descripcion' : null"
+      ></textarea>
+      @if (intentado() && errores().descripcion) {
+        <p id="error-descripcion" class="error">{{ errores().descripcion }}</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="tipo">Tipo de aviso</label>
+      <select
+        id="tipo"
+        name="tipo"
+        [(ngModel)]="tipo"
+        [attr.aria-invalid]="intentado() && errores().tipo ? 'true' : null"
+        [attr.aria-describedby]="intentado() && errores().tipo ? 'error-tipo' : null"
+      >
+        <option value="">Elige un tipo…</option>
+        @for (tipoAviso of tipos; track tipoAviso) {
+          <option [value]="tipoAviso">{{ etiquetas[tipoAviso] }}</option>
+        }
+      </select>
+      @if (intentado() && errores().tipo) {
+        <p id="error-tipo" class="error">{{ errores().tipo }}</p>
+      }
+    </div>
+
+    @if (necesitaModulo()) {
+      <div class="campo">
+        <label for="modulo">Módulo</label>
+        <select
+          id="modulo"
+          name="modulo"
+          [(ngModel)]="modulo"
+          [attr.aria-invalid]="intentado() && errores().modulo ? 'true' : null"
+          [attr.aria-describedby]="intentado() && errores().modulo ? 'error-modulo' : null"
+        >
+          <option value="">Elige un módulo…</option>
+          @for (moduloAviso of avisosService.modulos(); track moduloAviso.id) {
+            <option [value]="moduloAviso.id">{{ moduloAviso.nombre }}</option>
+          }
+        </select>
+        @if (intentado() && errores().modulo) {
+          <p id="error-modulo" class="error">{{ errores().modulo }}</p>
+        }
+      </div>
+    }
+
+    @if (necesitaFecha()) {
+      <div class="campo">
+        <label for="fechaEvento">{{ tipo() === 'examen' ? 'Día del examen' : 'Fecha límite de la entrega' }}</label>
+        <input
+          id="fechaEvento"
+          name="fechaEvento"
+          type="date"
+          [min]="hoy"
+          [(ngModel)]="fechaEvento"
+          [attr.aria-invalid]="intentado() && errores().fechaEvento ? 'true' : null"
+          [attr.aria-describedby]="intentado() && errores().fechaEvento ? 'error-fecha' : null"
+        />
+        @if (intentado() && errores().fechaEvento) {
+          <p id="error-fecha" class="error">{{ errores().fechaEvento }}</p>
+        }
+      </div>
+    }
+
+    <label class="casilla" for="urgente">
+      <input id="urgente" name="urgente" type="checkbox" [(ngModel)]="urgente" />
+      Es urgente (saldrá destacado con la etiqueta URGENTE)
+    </label>
+
+    <button type="submit" class="boton">Publicar aviso</button>
+  </form>
+</section>
