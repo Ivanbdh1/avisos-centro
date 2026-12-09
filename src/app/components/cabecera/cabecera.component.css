@@ -29,6 +29,12 @@
   border-radius: 12px;
 }
 
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
 .menu a {
   display: inline-flex;
   align-items: center;

@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Aviso } from '../models/aviso';
-import { AvisosService, fechaHoy } from './avisos.service';
+import { AvisosService, diasHasta, fechaHoy } from './avisos.service';
 
 // Datos de prueba inventados (no son los JSON reales)
 const avisosDePrueba: Aviso[] = [
@@ -98,5 +98,13 @@ describe('AvisosService', () => {
 
     crearServicio(); // "recargar"
     expect(servicio.estaLeido(7, 2)).toBe(true);
+  });
+
+  it('diasHasta calcula los días que faltan, también entre meses y años', () => {
+    expect(diasHasta('2026-12-11', '2026-12-09')).toBe(2);
+    expect(diasHasta('2026-12-09', '2026-12-09')).toBe(0);
+    expect(diasHasta('2026-12-08', '2026-12-09')).toBe(-1);
+    expect(diasHasta('2027-01-02', '2026-12-30')).toBe(3);
+    expect(diasHasta('2026-03-30', '2026-03-27')).toBe(3); // semana del cambio de hora
   });
 });
