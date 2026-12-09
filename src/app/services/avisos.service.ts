@@ -1,0 +1,74 @@
+import { HttpClient } from '@angular/common/http';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { Aviso } from '../models/aviso';
+import { Modulo } from '../models/modulo';
+import { Usuario } from '../models/usuario';
+
+// Claves con las que se guarda información en el navegador (localStorage)
+const CLAVE_AVISOS = 'avisoscentro.avisos';
+
+// Devuelve la fecha de hoy con el formato AAAA-MM-DD
+export function fechaHoy(): string {
+  const hoy = new Date();
+  const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoy.getDate()).padStart(2, '0');
+  return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
+// Servicio que se encarga de los datos: lee los JSON de ejemplo y guarda los cambios
+@Injectable({
+  providedIn: 'root',
+})
+export class AvisosService {
+  private http = inject(HttpClient);
+
+  // Estado de la aplicación (signals: al cambiar, las pantallas se actualizan solas)
+  readonly avisos = signal<Aviso[]>([]);
+  readonly modulos = signal<Modulo[]>([]);
+  readonly usuarios = signal<Usuario[]>([]);
+  readonly cargado = signal(false);
+
+  // Avisos ordenados del más reciente al más antiguo (si empatan, el último creado primero)
+  readonly avisosOrdenados = computed(() =>
+    [...this.avisos()].sort(
+      (a, b) => b.fechaPublicacion.localeCompare(a.fechaPublicacion) || b.id - a.id,
+    ),
+  );
+
+  // Carga los datos: módulos y usuarios siempre del JSON; los avisos de localStorage
+  // si ya hay guardados, y si no, del JSON de ejemplo (la primera vez).
+  async cargarDatos(): Promise<void> {
+    if (this.cargado()) {
+      return;
+    }
+    const guardados = localStorage.getItem(CLAVE_AVISOS);
+    // Se lanzan todas las peticiones a la vez
+    const [modulos, usuarios, avisos] = await Promise.all([
+      firstValueFrom(this.http.get<Modulo[]>('datos/modulos.json')),
+      firstValueFrom(this.http.get<Usuario[]>('datos/usuarios.json')),
+      guardados
+        ? Promise.resolve(JSON.parse(guardados) as Aviso[])
+        : firstValueFrom(this.http.get<Aviso[]>('datos/avisos.json')),
+    ]);
+    this.modulos.set(modulos);
+    this.usuarios.set(usuarios);
+    this.avisos.set(avisos);
+    this.guardarAvisos();
+    this.cargado.set(true);
+  }
+
+  // Añade un aviso nuevo: el id y la fecha de publicación los pone el servicio
+  publicarAviso(datos: Omit<Aviso, 'id' | 'fechaPublicacion'>): Aviso {
+    const nuevoId = Math.max(0, ...this.avisos().map((a) => a.id)) + 1;
+    const nuevo: Aviso = { ...datos, id: nuevoId, fechaPublicacion: fechaHoy() };
+    this.avisos.update((lista) => [...lista, nuevo]);
+    this.guardarAvisos();
+    return nuevo;
+  }
+
+  // Guarda en el navegador la lista actual de avisos
+  private guardarAvisos(): void {
+    localStorage.setItem(CLAVE_AVISOS, JSON.stringify(this.avisos()));
+  }
+}

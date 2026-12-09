@@ -1,0 +1,77 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { Aviso } from '../models/aviso';
+import { AvisosService, fechaHoy } from './avisos.service';
+
+// Datos de prueba inventados (no son los JSON reales)
+const avisosDePrueba: Aviso[] = [
+  { id: 1, titulo: 'Antiguo', descripcion: 'a', tipo: 'general', idModulo: null, idAutor: 1, fechaPublicacion: '2026-11-01', urgente: false },
+  { id: 2, titulo: 'Reciente', descripcion: 'b', tipo: 'ausencia', idModulo: 1, idAutor: 1, fechaPublicacion: '2026-12-05', urgente: false },
+  { id: 3, titulo: 'Medio', descripcion: 'c', tipo: 'entrega', idModulo: 1, idAutor: 1, fechaPublicacion: '2026-11-20', fechaEvento: '2026-12-30', urgente: false },
+];
+
+describe('AvisosService', () => {
+  let servicio: AvisosService;
+  let httpMock: HttpTestingController;
+
+  // Crea el servicio de cero (como si se abriera la página)
+  function crearServicio() {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    servicio = TestBed.inject(AvisosService);
+    httpMock = TestBed.inject(HttpTestingController);
+  }
+
+  // Responde a las peticiones de los JSON con datos de prueba
+  function responderJson(conAvisos: boolean) {
+    httpMock.expectOne('datos/modulos.json').flush([]);
+    httpMock.expectOne('datos/usuarios.json').flush([]);
+    if (conAvisos) {
+      httpMock.expectOne('datos/avisos.json').flush(avisosDePrueba);
+    }
+  }
+
+  beforeEach(() => {
+    localStorage.clear(); // cada prueba empieza sin datos guardados
+    crearServicio();
+  });
+
+  it('devuelve los 3 avisos ordenados del más reciente al más antiguo', async () => {
+    const carga = servicio.cargarDatos();
+    responderJson(true);
+    await carga;
+    expect(servicio.avisosOrdenados().map((a) => a.titulo)).toEqual(['Reciente', 'Medio', 'Antiguo']);
+  });
+
+  it('publicar un aviso lo añade con id nuevo y fecha de hoy', async () => {
+    const carga = servicio.cargarDatos();
+    responderJson(true);
+    await carga;
+    const nuevo = servicio.publicarAviso({
+      titulo: 'Nuevo', descripcion: 'd', tipo: 'general', idModulo: null, idAutor: 1, urgente: false,
+    });
+    expect(nuevo.id).toBe(4);
+    expect(nuevo.fechaPublicacion).toBe(fechaHoy());
+    expect(servicio.avisosOrdenados()[0].titulo).toBe('Nuevo');
+    expect(servicio.avisos().length).toBe(4);
+  });
+
+  it('el aviso publicado sigue ahí al recargar la página', async () => {
+    let carga = servicio.cargarDatos();
+    responderJson(true);
+    await carga;
+    servicio.publicarAviso({
+      titulo: 'Nuevo', descripcion: 'd', tipo: 'general', idModulo: null, idAutor: 1, urgente: false,
+    });
+
+    // "Recargar": servicio nuevo; ahora los avisos salen de localStorage y no del JSON
+    crearServicio();
+    carga = servicio.cargarDatos();
+    responderJson(false);
+    await carga;
+    expect(servicio.avisos().length).toBe(4);
+    expect(servicio.avisos().some((a) => a.titulo === 'Nuevo')).toBe(true);
+    httpMock.verify(); // no se pidió avisos.json otra vez
+  });
+});
