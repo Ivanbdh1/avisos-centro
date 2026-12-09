@@ -22,3 +22,8 @@ Contraste: `(L_claro + 0.05) / (L_oscuro + 0.05)`. Debe salir ≥ 4,5.
 
 ## Cómo informar
 Al terminar, escribe en la línea `Comprobado:` del plan qué puntos de la lista se verificaron y cómo (por ejemplo "contraste #1D4E89 sobre #fff = 8,6").
+
+## Aprendido en el proyecto (T12)
+- **Texto partido en varios elementos:** Angular elimina los espacios que hay *entre* elementos hermanos. `<span>Faltan</span><strong>5</strong><span>días</span>` se lee y se copia como "Faltan5días".
+  Escribe las frases seguidas dentro de un mismo elemento: `Faltan <strong>5</strong> días`. Así también las lee bien un lector de pantalla.
+- Comprueba estos casos con una prueba que mire `textContent` (normalizando espacios), no solo con la vista.
