@@ -12,8 +12,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T2. Crear los modelos `Aviso`, `Usuario`, `Modulo` y `AvisoLeido` en `src/app/models/`.
   - Aceptación: existen 4 interfaces con los campos de `AGENTS.md` (apartado 4) y `ng build` compila.
   - Comprobado: existen `aviso.ts`, `usuario.ts`, `modulo.ts` y `aviso-leido.ts` con los campos del apartado 4; `tsc --strict` sobre los 4 archivos y `ng build` pasan; `ng test --no-watch` (2 pruebas) pasa.
-- [ ] T3. Crear los estilos globales (variables de color, fuentes en local y reglas base) en `src/styles.css`.
+- [x] T3. Crear los estilos globales (variables de color, fuentes en local y reglas base) en `src/styles.css`.
   - Aceptación: las fuentes están en `public/fonts/`, el texto usa Inter y los títulos Bricolage Grotesque sin pedir nada a internet, y `<html lang="es">`.
+  - Comprobado: las fuentes están en `public/fonts/` (2 archivos woff2); en el navegador `document.fonts` carga Inter y Bricolage Grotesque, el texto usa Inter y el h1 Bricolage Grotesque, `<html lang="es">` y 0 peticiones a servidores externos; `ng test --no-watch` (2 pruebas) y `ng build` pasan.
 
 ## Fase 2. Datos
 

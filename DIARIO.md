@@ -14,3 +14,4 @@ firma esa tarea (se rota entre los 5 integrantes).
 ## Sesión 2 · 2026-12-09 · Preparación y datos (T1 a T5)
 - T1: proyecto creado con `ng new`. Arranca bien; `ng test --no-watch` funciona sin quedarse en modo vigilancia.
 - T2: modelos creados con `ng generate interface`. **Fallo del agente:** hizo el commit con un `tsc` fallido por separado (comprobación y commit en comandos distintos). Se verificó después y el código estaba bien, pero se añadió la **regla 13** a `AGENTS.md`. Además, `ng build` no comprueba archivos que nadie importa todavía.
+- T3: fuentes descargadas a `public/fonts/` (sin CDN), variables de color y reglas base en `styles.css`. Se sustituyó la página de bienvenida de Angular por un encabezado provisional y se actualizó la prueba del componente raíz.
