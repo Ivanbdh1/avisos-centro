@@ -47,8 +47,26 @@ firma esa tarea (se rota entre los 5 integrantes).
 - **Otros fallos y cómo se resolvieron:** T7 (promesas en pruebas → skill `testing-angular`), T12 (texto sin espacios → skill `accesibilidad-web`), T16 (foco con poco contraste, saltos de encabezado, desbordamiento a 360 px).
 - **Decisiones del agente no escritas en la ficha** (están en `AGENTS.md`): `localStorage` para los datos que cambian, pantalla "entrar", profesor puede publicar en cualquier módulo pero solo edita lo suyo, el formulario de publicar sirve también para editar, nombres de clase sin sufijo en componentes.
 
+## Reparto de la presentación
+
+Presentación: `Presentación AvisosCentro - Práctica 3.pptx` (12 diapositivas, 15 minutos). Cada integrante cuenta un bloque seguido, para que nadie tenga que saltar de una parte a otra. Los tiempos son aproximados.
+
+| Quién | Diapositivas | Qué cuenta | Tiempo |
+|---|---|---|---|
+| Iván Bosch de Haro | 1, 2 y 3 | Portada, la necesidad (avisos por todas partes) y las 5 historias de usuario | 3 min |
+| Antonio Cantón Sanz | 4, 5 y 6 | `AGENTS.md`: sus 12 apartados, las reglas del agente y las reglas 13 y 14 que añadimos | 3 min |
+| Manuel Ruiz Salvador | 7, 8 y 9 | `plan.md`: las 18 tareas, los 6 pasos de trabajo con el agente, la tarea que salió bien (T8) y la que falló (T16) | 3 min |
+| Fernando Delgado Alaminos | 10 y demo (H4 y H2) | Las 4 skills y su efecto real; en la demo, próximas fechas y publicar un aviso como Marta | 4 min |
+| Pablo Enrique Rodríguez | Demo (H1, H3 y H5) y 12 | Maneja el ordenador: arranca la app, lista, filtro y urgentes/leídos; después cierra con las conclusiones | 4 min |
+
+Orden de la demo (diapositiva 11): Pablo arranca con `ng serve` y enseña H1, H3 y H5; Fernando sigue con H4 y H2; Pablo vuelve para el cierre.
+
+Antes de empezar: `localStorage.clear()` para volver a los datos de ejemplo. Todos deben saber señalar dónde está cada funcionalidad en el código por si el profesorado pregunta, aunque no la haya contado él o ella.
+
 ## Pendiente para el equipo
 
-- **Revisión por un compañero** de cada tarea (apartado 10 de `AGENTS.md`, punto 6): todas las tareas las programó el agente y **todavía no las ha revisado ninguna persona del equipo**. Todos deben poder explicar cualquier parte del código.
-- **Confirmar o cambiar** las decisiones de la lista anterior, sobre todo la de qué módulos puede usar un profesor.
-- **Preparar la presentación y la demo** (Fase 4 del enunciado) y una grabación de respaldo.
+- [x] **Revisión por un compañero** de cada tarea (apartado 10 de `AGENTS.md`, punto 6): hecha. Todos deben poder explicar cualquier parte del código.
+- [x] **Confirmar o cambiar** las decisiones de la lista anterior, sobre todo la de qué módulos puede usar un profesor: hecho, el equipo las confirma tal y como están en `AGENTS.md`.
+- [x] **Presentación** de la Fase 4 hecha: `Presentación AvisosCentro - Práctica 3.pptx`, en la carpeta `parte_3` (12 diapositivas con notas del orador).
+- [x] **Reparto de la presentación** hecho (apartado anterior): cada integrante cuenta una parte.
+- [ ] **Grabación de respaldo de la demo** y ensayo de los 15 minutos con el reparto.

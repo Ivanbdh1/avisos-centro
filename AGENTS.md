@@ -73,7 +73,7 @@ Los nombres de campos son **exactamente estos** (en español, camelCase, sin til
 - **AvisoLeido**: `idUsuario` (número), `idAviso` (número), `fechaLectura` (texto `AAAA-MM-DD`).
   Sirve para saber qué avisos ha marcado como leídos cada alumno.
 
-**Profesor y módulos (decisión pendiente de confirmar por el equipo):** el modelo no relaciona profesores con módulos, así que en esta versión un profesor puede publicar avisos en **cualquier** módulo, pero solo puede **editar y borrar los que ha publicado él** (`idAutor` = su `id`).
+**Profesor y módulos (decisión confirmada por el equipo):** el modelo no relaciona profesores con módulos, así que en esta versión un profesor puede publicar avisos en **cualquier** módulo, pero solo puede **editar y borrar los que ha publicado él** (`idAutor` = su `id`).
 
 Las fechas se guardan como texto `AAAA-MM-DD`. Los días que quedan hasta `fechaEvento` se calculan comparando con la fecha de hoy.
 
