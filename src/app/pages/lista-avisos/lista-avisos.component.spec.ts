@@ -1,0 +1,59 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import { LOCALE_ID } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Aviso } from '../../models/aviso';
+import { ListaAvisos } from './lista-avisos.component';
+
+registerLocaleData(localeEs);
+
+// Datos de prueba inventados
+const avisosDePrueba: Aviso[] = [
+  { id: 1, titulo: 'Antiguo', descripcion: 'a', tipo: 'general', idModulo: null, idAutor: 1, fechaPublicacion: '2026-11-01', urgente: false },
+  { id: 2, titulo: 'Reciente', descripcion: 'b', tipo: 'ausencia', idModulo: 1, idAutor: 1, fechaPublicacion: '2026-12-05', urgente: false },
+  { id: 3, titulo: 'Medio', descripcion: 'c', tipo: 'cambio_aula', idModulo: 1, idAutor: 1, fechaPublicacion: '2026-11-20', urgente: false },
+];
+
+// Espera a que el servicio termine de cargar (usa promesas que Angular no controla)
+const esperarCarga = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe('ListaAvisos', () => {
+  let fixture: ComponentFixture<ListaAvisos>;
+  let httpMock: HttpTestingController;
+
+  beforeEach(async () => {
+    localStorage.clear();
+    await TestBed.configureTestingModule({
+      imports: [ListaAvisos],
+      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: LOCALE_ID, useValue: 'es' }],
+    }).compileComponents();
+    httpMock = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(ListaAvisos);
+    await fixture.whenStable(); // se pinta "Cargando…" y se piden los datos
+  });
+
+  it('muestra los avisos del JSON, el más reciente primero', async () => {
+    httpMock.expectOne('datos/modulos.json').flush([{ id: 1, nombre: 'Módulo de prueba', curso: '2º DAW' }]);
+    httpMock.expectOne('datos/usuarios.json').flush([{ id: 1, nombre: 'Profe de prueba', rol: 'profesor', curso: 'X' }]);
+    httpMock.expectOne('datos/avisos.json').flush(avisosDePrueba);
+    await esperarCarga();
+    await fixture.whenStable();
+
+    const html = fixture.nativeElement as HTMLElement;
+    const titulos = [...html.querySelectorAll('app-tarjeta-aviso h3')].map((h) => h.textContent);
+    expect(titulos).toEqual(['Reciente', 'Medio', 'Antiguo']);
+    expect(html.textContent).toContain('Módulo de prueba');
+    expect(html.textContent).toContain('Todo el centro'); // el aviso "general"
+  });
+
+  it('muestra un mensaje de error si no se pueden cargar los datos', async () => {
+    httpMock.expectOne('datos/modulos.json').flush(null, { status: 500, statusText: 'Error' });
+    httpMock.expectOne('datos/usuarios.json').flush([]);
+    httpMock.expectOne('datos/avisos.json').flush([]);
+    await esperarCarga();
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')).not.toBeNull();
+  });
+});

@@ -15,7 +15,7 @@
   @if (aviso().fechaEvento) {
     <p class="evento">
       <app-icono nombre="calendario" [tamano]="20" />
-      {{ etiquetaEvento() }}: <strong>{{ aviso().fechaEvento | date: 'EEEE d MMMM y' }}</strong>
+      {{ etiquetaEvento() }}: <strong>{{ aviso().fechaEvento | date: "EEEE d 'de' MMMM 'de' y" }}</strong>
     </p>
   }
 

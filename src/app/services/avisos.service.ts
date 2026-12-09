@@ -28,6 +28,7 @@ export class AvisosService {
   readonly modulos = signal<Modulo[]>([]);
   readonly usuarios = signal<Usuario[]>([]);
   readonly cargado = signal(false);
+  readonly errorCarga = signal(false); // true si no se pudieron leer los datos
 
   // Avisos ordenados del más reciente al más antiguo (si empatan, el último creado primero)
   readonly avisosOrdenados = computed(() =>
@@ -43,19 +44,25 @@ export class AvisosService {
       return;
     }
     const guardados = localStorage.getItem(CLAVE_AVISOS);
-    // Se lanzan todas las peticiones a la vez
-    const [modulos, usuarios, avisos] = await Promise.all([
-      firstValueFrom(this.http.get<Modulo[]>('datos/modulos.json')),
-      firstValueFrom(this.http.get<Usuario[]>('datos/usuarios.json')),
-      guardados
-        ? Promise.resolve(JSON.parse(guardados) as Aviso[])
-        : firstValueFrom(this.http.get<Aviso[]>('datos/avisos.json')),
-    ]);
-    this.modulos.set(modulos);
-    this.usuarios.set(usuarios);
-    this.avisos.set(avisos);
-    this.guardarAvisos();
-    this.cargado.set(true);
+    try {
+      // Se lanzan todas las peticiones a la vez
+      const [modulos, usuarios, avisos] = await Promise.all([
+        firstValueFrom(this.http.get<Modulo[]>('datos/modulos.json')),
+        firstValueFrom(this.http.get<Usuario[]>('datos/usuarios.json')),
+        guardados
+          ? Promise.resolve(JSON.parse(guardados) as Aviso[])
+          : firstValueFrom(this.http.get<Aviso[]>('datos/avisos.json')),
+      ]);
+      this.modulos.set(modulos);
+      this.usuarios.set(usuarios);
+      this.avisos.set(avisos);
+      this.guardarAvisos();
+      this.errorCarga.set(false);
+      this.cargado.set(true);
+    } catch {
+      // Si algo falla (archivo que no existe, datos dañados...) la pantalla avisa al usuario
+      this.errorCarga.set(true);
+    }
   }
 
   // Añade un aviso nuevo: el id y la fecha de publicación los pone el servicio

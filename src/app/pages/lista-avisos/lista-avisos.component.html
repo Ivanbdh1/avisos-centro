@@ -1,0 +1,26 @@
+<section class="pagina">
+  <header class="cabecera-pagina">
+    <h1>Avisos del centro</h1>
+    <p class="subtitulo">Todo lo importante del instituto, en un solo sitio y ordenado por fecha.</p>
+  </header>
+
+  @if (avisosService.errorCarga()) {
+    <p class="mensaje caja-pop" role="alert">
+      No se han podido cargar los avisos. Recarga la página; si sigue fallando, avisa al equipo.
+    </p>
+  } @else if (!avisosService.cargado()) {
+    <p class="mensaje caja-pop" role="status">Cargando avisos…</p>
+  } @else {
+    <ul class="lista">
+      @for (aviso of avisosService.avisosOrdenados(); track aviso.id) {
+        <li>
+          <app-tarjeta-aviso
+            [aviso]="aviso"
+            [nombreModulo]="nombreModulo(aviso.idModulo)"
+            [nombreAutor]="nombreAutor(aviso.idAutor)"
+          />
+        </li>
+      }
+    </ul>
+  }
+</section>

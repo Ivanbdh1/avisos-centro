@@ -62,10 +62,6 @@
   border-radius: 12px;
 }
 
-.evento strong {
-  text-transform: capitalize;
-}
-
 .datos {
   display: flex;
   flex-wrap: wrap;

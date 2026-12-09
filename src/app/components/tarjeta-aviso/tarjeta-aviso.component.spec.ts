@@ -56,7 +56,7 @@ describe('TarjetaAviso', () => {
   it('muestra la fecha del evento solo en entregas y exámenes', async () => {
     await pintar(avisoDePrueba);
     expect(html.textContent).toContain('Día del examen');
-    expect(html.textContent).toContain('16 diciembre 2026');
+    expect(html.textContent).toContain('16 de diciembre de 2026');
 
     await pintar({ ...avisoDePrueba, tipo: 'general', idModulo: null, fechaEvento: undefined });
     expect(html.querySelector('.evento')).toBeNull();
