@@ -7,6 +7,7 @@
 
 .campo {
   display: grid;
+  align-content: start; /* la etiqueta y su campo van juntos, aunque la fila sea más alta */
   gap: 0.35rem;
 }
 

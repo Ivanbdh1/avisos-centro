@@ -57,8 +57,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 
 ## Fase 4. Diseño
 
-- [ ] T15. Aplicar el diseño "tablón de avisos pop": cabecera llamativa, tarjetas por colores, animaciones suaves.
+- [x] T15. Aplicar el diseño "tablón de avisos pop": cabecera llamativa, tarjetas por colores, animaciones suaves.
   - Aceptación: se cumplen los patrones de `AGENTS.md` (apartado 6): colores por tipo, sombras duras, cabecera azul noche, `prefers-reduced-motion` respetado.
+  - Comprobado: en el navegador (1568 px): cabecera azul noche con franjas y borde naranja, portada "Avisos del centro" con la palabra resaltada y pegatinas "16 avisos" / "3 urgentes", tarjetas con el color de su tipo, sombras duras, formas de fondo, entrada escalonada; mismas portadas en `/proximas-fechas` y `/entrar`; `favicon.svg` servido (200 image/svg+xml); la regla `prefers-reduced-motion` anula animaciones y transiciones; fuentes Inter y Bricolage Grotesque; 0 errores en consola; `ng test --no-watch` (58 pruebas) y `ng build` pasan.
 - [ ] T16. Revisar accesibilidad y adaptación a móvil (360 px), tablet y ordenador.
   - Aceptación: sin desbordes horizontales a 360 px; contraste ≥ 4,5:1 en todas las combinaciones de color de texto; botones ≥ 44 px; se puede recorrer todo con el teclado.
 

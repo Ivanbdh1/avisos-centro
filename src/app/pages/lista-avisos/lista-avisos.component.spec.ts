@@ -165,4 +165,10 @@ describe('ListaAvisos', () => {
     await fixture.whenStable();
     expect((fixture.nativeElement as HTMLElement).querySelector('.gestion')).toBeNull();
   });
+
+  it('la portada enseña cuántos avisos hay y cuántos son urgentes', async () => {
+    await cargarDatosDePrueba();
+    const cifras = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.cifras li')].map((c) => c.textContent?.replace(/\s+/g, ' ').trim());
+    expect(cifras).toEqual(['3 avisos', '0 urgentes']); // en los datos de prueba no hay urgentes
+  });
 });

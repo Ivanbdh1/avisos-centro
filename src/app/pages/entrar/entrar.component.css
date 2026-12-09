@@ -84,3 +84,14 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Diseño pop: el avatar da un saltito al pasar el ratón */
+.usuario:hover .avatar,
+.usuario:focus-visible .avatar {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.avatar {
+  transition: transform 0.2s;
+  box-shadow: 3px 3px 0 var(--noche);
+}
