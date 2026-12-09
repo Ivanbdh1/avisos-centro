@@ -6,8 +6,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 
 ## Fase 1. Preparación
 
-- [ ] T1. Crear el proyecto Angular con `ng new` y comprobar que arranca con `ng serve`.
+- [x] T1. Crear el proyecto Angular con `ng new` y comprobar que arranca con `ng serve`.
   - Aceptación: `ng serve` compila y la página carga en http://localhost:4200; `ng build` y `ng test --no-watch` pasan.
+  - Comprobado: `ng serve` sirve la página de inicio en http://localhost:4200 sin errores en la consola; `ng test --no-watch` (2 pruebas) y `ng build` pasan.
 - [ ] T2. Crear los modelos `Aviso`, `Usuario`, `Modulo` y `AvisoLeido` en `src/app/models/`.
   - Aceptación: existen 4 interfaces con los campos de `AGENTS.md` (apartado 4) y `ng build` compila.
 - [ ] T3. Crear los estilos globales (variables de color, fuentes en local y reglas base) en `src/styles.css`.

@@ -1,0 +1,15 @@
+# Diario de desarrollo
+
+Una entrada por sesión de trabajo: qué se hizo, qué falló y qué regla se añadió a `AGENTS.md`.
+Todas las sesiones se hicieron con Claude Code como agente. El autor de cada commit indica quién del equipo
+firma esa tarea (se rota entre los 5 integrantes).
+
+## Sesión 1 · 2026-12-09 · AGENTS.md, plan.md y skills
+- Se pasó la ficha de traspaso (Práctica 2) a `AGENTS.md`, apartado por apartado, y se añadieron las reglas de trabajo del agente.
+- Se dividieron las 5 historias de usuario en 18 tareas pequeñas en `plan.md`, cada una con su criterio de aceptación.
+- Se crearon 4 skills propias en `.claude/skills/` y se inició `SKILLS.md`.
+- Decisiones que no estaban en la ficha (quedan escritas en `AGENTS.md`): los datos que cambian (avisos publicados, leídos, usuario elegido) se guardan en `localStorage`; hay una pantalla "entrar" para elegir usuario de ejemplo; estilo de archivos de Angular de 2016 (`avisos.service.ts`).
+- **Se probó que el repositorio se publica con la cuenta correcta:** `git` global está configurado con otra cuenta; se usa configuración local del repo.
+
+## Sesión 2 · 2026-12-09 · Preparación y datos (T1 a T5)
+- T1: proyecto creado con `ng new`. Arranca bien; `ng test --no-watch` funciona sin quedarse en modo vigilancia.
