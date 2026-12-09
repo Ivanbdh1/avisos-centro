@@ -84,3 +84,8 @@
 .logo:focus-visible app-icono {
   transform: rotate(6deg) scale(1.08);
 }
+
+/* En la cabecera oscura el foco es naranja (6,7:1 sobre azul noche) */
+.cabecera :focus-visible {
+  outline-color: var(--naranja);
+}

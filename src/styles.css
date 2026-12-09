@@ -102,9 +102,9 @@ a {
   font-weight: 600;
 }
 
-/* El foco siempre se ve (accesibilidad con teclado) */
+/* El foco siempre se ve (accesibilidad con teclado). Azul noche: contraste 15:1 con el fondo claro */
 :focus-visible {
-  outline: 4px solid var(--naranja);
+  outline: 3px solid var(--noche);
   outline-offset: 3px;
 }
 

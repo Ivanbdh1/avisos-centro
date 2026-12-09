@@ -1,5 +1,6 @@
 .filtros {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* la columna se puede encoger: sin esto un nombre largo ensancha la tarjeta */
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
@@ -7,6 +8,7 @@
 
 .campo {
   display: grid;
+  min-width: 0;
   align-content: start; /* la etiqueta y su campo van juntos, aunque la fila sea más alta */
   gap: 0.35rem;
 }
@@ -18,6 +20,9 @@ label,
 }
 
 select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
   min-height: 44px;
   padding: 0 0.75rem;
   font: 500 1rem var(--fuente-texto);
