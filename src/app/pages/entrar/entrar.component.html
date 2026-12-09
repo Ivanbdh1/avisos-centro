@@ -1,0 +1,46 @@
+<section class="pagina">
+  <h1>¿Quién eres?</h1>
+  <p class="subtitulo">
+    Elige un usuario de ejemplo para entrar. Esta versión no tiene contraseñas y todos los datos son inventados.
+  </p>
+
+  @if (avisosService.errorCarga()) {
+    <p class="mensaje caja-pop" role="alert">No se han podido cargar los usuarios. Recarga la página.</p>
+  } @else {
+    <div class="grupos">
+      <section aria-labelledby="titulo-alumnos">
+        <h2 id="titulo-alumnos">Alumnado</h2>
+        <ul class="usuarios">
+          @for (usuario of alumnos(); track usuario.id) {
+            <li>
+              <button type="button" class="usuario caja-pop alumno" (click)="elegir(usuario)">
+                <span class="avatar" aria-hidden="true">{{ iniciales(usuario.nombre) }}</span>
+                <span class="texto">
+                  <strong>{{ usuario.nombre }}</strong>
+                  <span>Entrar como alumno/a · {{ usuario.curso }}</span>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-profesores">
+        <h2 id="titulo-profesores">Profesorado</h2>
+        <ul class="usuarios">
+          @for (usuario of profesores(); track usuario.id) {
+            <li>
+              <button type="button" class="usuario caja-pop profesor" (click)="elegir(usuario)">
+                <span class="avatar" aria-hidden="true">{{ iniciales(usuario.nombre) }}</span>
+                <span class="texto">
+                  <strong>{{ usuario.nombre }}</strong>
+                  <span>Entrar como profesor/a · {{ usuario.curso }}</span>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</section>

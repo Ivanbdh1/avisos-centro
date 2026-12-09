@@ -33,8 +33,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T7. (H1) Crear la página `lista-avisos` con rutas y mostrar todos los avisos ordenados por fecha.
   - Aceptación: en http://localhost:4200 se ven los avisos del JSON, el más reciente primero.
   - Comprobado: en el navegador (`ng serve`) http://localhost:4200 muestra los 16 avisos con el más reciente primero ("Ejercicios de eventos de JavaScript", 9 dic); a 360 px no hay desbordamiento (scrollWidth 339 < 354); 0 errores en consola; `lista-avisos.component.spec.ts` (orden Reciente, Medio, Antiguo y mensaje de error); `ng test --no-watch` (18 pruebas) y `ng build` pasan.
-- [ ] T8. Crear `sesion.service`, la página `entrar` y el componente `cabecera` para elegir usuario de ejemplo.
+- [x] T8. Crear `sesion.service`, la página `entrar` y el componente `cabecera` para elegir usuario de ejemplo.
   - Aceptación: sin usuario elegido se redirige a `/entrar`; al elegir "alumno/a" o "profesor/a" se va a la lista y la cabecera muestra el nombre y el rol; "Salir" vuelve a `/entrar`.
+  - Comprobado: en el navegador sin usuario `/` redirige a `/entrar` (5 usuarios de ejemplo); al elegir a Marta Soler (profesor) va a la lista y la cabecera muestra "Marta Soler Vidal · Profesor/a"; tras recargar sigue dentro (idUsuario=1 en localStorage); "Salir" vuelve a `/entrar`, borra el usuario y la cabecera solo muestra el logotipo; 0 errores en consola; pruebas de sesion.service, sesion.guard, entrar y cabecera; `ng test --no-watch` (28 pruebas) y `ng build` pasan.
 - [ ] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.
   - Aceptación: con los datos de ejemplo, filtrar por un módulo muestra solo sus avisos; combinarlo con un tipo reduce más la lista; "Quitar filtros" los muestra todos.
 - [ ] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.

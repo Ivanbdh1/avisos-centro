@@ -1,0 +1,64 @@
+/* Cabecera azul noche con franja naranja */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--blanco);
+  background: var(--noche);
+  border-bottom: 6px solid var(--naranja);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font: 800 1.5rem var(--fuente-titulos);
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+.logo app-icono {
+  padding: 0.35rem;
+  color: var(--texto);
+  background: var(--naranja);
+  border: 2px solid var(--blanco);
+  border-radius: 12px;
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-weight: 700;
+  color: var(--blanco);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a.activo {
+  color: var(--texto);
+  background: var(--naranja);
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quien {
+  display: grid;
+  margin: 0;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.rol {
+  font-size: 0.875rem;
+}
