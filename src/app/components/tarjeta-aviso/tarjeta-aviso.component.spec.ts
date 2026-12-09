@@ -101,4 +101,35 @@ describe('TarjetaAviso', () => {
     expect(html.querySelector('.boton-leido')).toBeNull();
     expect(html.querySelector('.estado-leido')).toBeNull();
   });
+
+  it('Editar y Borrar solo salen si puede gestionarlo, y borrar pide confirmación', async () => {
+    await pintar(avisoDePrueba);
+    expect(html.querySelector('.gestion')).toBeNull();
+
+    fixture.componentRef.setInput('puedeGestionar', true);
+    await fixture.whenStable();
+    const editados: number[] = [];
+    const borrados: number[] = [];
+    fixture.componentInstance.alEditar.subscribe((id) => editados.push(id));
+    fixture.componentInstance.alBorrar.subscribe((id) => borrados.push(id));
+    const boton = (texto: string) =>
+      [...html.querySelectorAll<HTMLButtonElement>('.gestion button')].find((b) => b.textContent?.includes(texto))!;
+
+    boton('Editar').click();
+    expect(editados).toEqual([1]);
+
+    boton('Borrar').click(); // primero pide confirmar: todavía no borra
+    await fixture.whenStable();
+    expect(borrados).toEqual([]);
+    expect(html.querySelector('.confirmar')?.textContent).toContain('¿Seguro');
+
+    boton('Cancelar').click();
+    await fixture.whenStable();
+    expect(html.querySelector('.confirmar')).toBeNull();
+
+    boton('Borrar').click();
+    await fixture.whenStable();
+    boton('Sí, borrar').click();
+    expect(borrados).toEqual([1]);
+  });
 });

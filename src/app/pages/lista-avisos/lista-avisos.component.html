@@ -48,6 +48,9 @@
             [leido]="estaLeido(aviso.id)"
             [puedeMarcarLeido]="sesion.esAlumno()"
             (alMarcarLeido)="marcarLeido($event)"
+            [puedeGestionar]="puedeGestionar(aviso)"
+            (alEditar)="editar($event)"
+            (alBorrar)="borrar($event)"
           />
         </li>
       }

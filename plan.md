@@ -48,10 +48,12 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T12. (H4) Crear la página `proximas-fechas` con entregas y exámenes futuros y los días que quedan.
   - Aceptación: solo salen avisos `entrega` y `examen` con fecha de hoy o posterior, ordenados por fecha, con texto "Faltan N días", "Mañana" u "Hoy".
   - Comprobado: en el navegador `/proximas-fechas` muestra las 8 entregas y exámenes del JSON de hoy en adelante, ordenados (Faltan 2, 3, 7, 9, 12, 14, 34 y 36 días); las de 2 días o menos en rojo; las pasadas y los avisos que no son entrega/examen no salen (prueba con fechas relativas a hoy: Hoy, Mañana, Faltan 5 días); enlace "Próximas fechas" en la cabecera; 0 errores en consola; `ng test --no-watch` (43 pruebas) y `ng build` pasan.
-- [ ] T13. (H2) Crear la página `publicar-aviso` con formulario para que el profesor publique un aviso.
+- [x] T13. (H2) Crear la página `publicar-aviso` con formulario para que el profesor publique un aviso.
   - Aceptación: con rol profesor se publica un aviso con título, descripción, tipo y módulo (y fecha si es entrega o examen) y aparece el primero en la lista; con rol alumno la página no está disponible; los campos vacíos muestran error.
-- [ ] T14. (H2) Permitir al profesor editar y borrar sus propios avisos.
+  - Comprobado: en el navegador como Hugo (alumno) `/publicar-aviso` redirige a la lista y no hay enlace; como Marta (profesora) el formulario vacío da 3 errores junto a cada campo (título, descripción, tipo) con resumen "hay 3 campos con errores"; al elegir un tipo sale el módulo y la fecha solo en entrega/examen; publicado "Aviso de prueba: laboratorio 3" (cambio de aula, urgente, módulo DWES) aparece el primero con su autora (17 avisos); 0 errores en consola; pruebas del formulario, de profesor.guard y de la cabecera; `ng test --no-watch` (51 pruebas) y `ng build` pasan.
+- [x] T14. (H2) Permitir al profesor editar y borrar sus propios avisos.
   - Aceptación: el profesor ve "Editar" y "Borrar" solo en sus avisos; editar cambia el aviso en la lista; borrar lo quita; el alumno no ve esos botones.
+  - Comprobado: en el navegador como Marta (profesora): Editar/Borrar solo en sus 10 avisos (9 del JSON + el de prueba) y en ninguno de Javier; Editar abre `/editar-aviso/17` con el formulario relleno y "Guardar cambios", el cambio aparece en la lista sin duplicar (17); Borrar pide confirmación, Cancelar no borra y "Sí, borrar" lo quita (17→16, también de localStorage); como Lucía (alumna) no hay botones y `/editar-aviso/1` la devuelve a la lista; 0 errores en consola; `ng test --no-watch` (57 pruebas) y `ng build` pasan.
 
 ## Fase 4. Diseño
 

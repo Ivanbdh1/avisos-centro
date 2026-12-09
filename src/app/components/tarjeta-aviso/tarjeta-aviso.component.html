@@ -56,4 +56,33 @@
       </button>
     }
   }
+
+  @if (puedeGestionar()) {
+    <div class="gestion">
+      @if (confirmandoBorrado()) {
+        <p class="confirmar" role="alert">¿Seguro que quieres borrar este aviso?</p>
+        <button type="button" class="boton boton-borrar" (click)="alBorrar.emit(aviso().id)">Sí, borrar</button>
+        <button type="button" class="boton boton-claro" (click)="confirmandoBorrado.set(false)">Cancelar</button>
+      } @else {
+        <button
+          type="button"
+          class="boton boton-claro"
+          [attr.aria-label]="'Editar: ' + aviso().titulo"
+          (click)="alEditar.emit(aviso().id)"
+        >
+          <app-icono nombre="editar" [tamano]="20" />
+          Editar
+        </button>
+        <button
+          type="button"
+          class="boton boton-claro"
+          [attr.aria-label]="'Borrar: ' + aviso().titulo"
+          (click)="confirmandoBorrado.set(true)"
+        >
+          <app-icono nombre="borrar" [tamano]="20" />
+          Borrar
+        </button>
+      }
+    </div>
+  }
 </article>

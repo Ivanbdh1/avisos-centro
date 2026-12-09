@@ -92,6 +92,20 @@ export class AvisosService {
     return nuevo;
   }
 
+  // Cambia los datos de un aviso que ya existe (se busca por su id)
+  editarAviso(avisoEditado: Aviso): void {
+    this.avisos.update((lista) => lista.map((a) => (a.id === avisoEditado.id ? avisoEditado : a)));
+    this.guardarAvisos();
+  }
+
+  // Borra un aviso y también las marcas de "leído" que tuviera
+  borrarAviso(idAviso: number): void {
+    this.avisos.update((lista) => lista.filter((a) => a.id !== idAviso));
+    this.guardarAvisos();
+    this.leidos.update((lista) => lista.filter((l) => l.idAviso !== idAviso));
+    localStorage.setItem(CLAVE_LEIDOS, JSON.stringify(this.leidos()));
+  }
+
   // ¿Este usuario ha marcado este aviso como leído?
   estaLeido(idUsuario: number, idAviso: number): boolean {
     return this.leidos().some((l) => l.idUsuario === idUsuario && l.idAviso === idAviso);

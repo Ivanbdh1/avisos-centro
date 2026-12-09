@@ -21,7 +21,10 @@ describe('Cabecera', () => {
     const http = TestBed.inject(HttpTestingController);
     const carga = TestBed.inject(AvisosService).cargarDatos();
     http.expectOne('datos/modulos.json').flush([]);
-    http.expectOne('datos/usuarios.json').flush([{ id: 1, nombre: 'Profe Prueba', rol: 'profesor', curso: 'X' }]);
+    http.expectOne('datos/usuarios.json').flush([
+      { id: 1, nombre: 'Profe Prueba', rol: 'profesor', curso: 'X' },
+      { id: 2, nombre: 'Alumno Prueba', rol: 'alumno', curso: 'X' },
+    ]);
     http.expectOne('datos/avisos.json').flush([]);
     await carga;
     sesion = TestBed.inject(SesionService);
@@ -49,5 +52,16 @@ describe('Cabecera', () => {
     (html.querySelector('.usuario button') as HTMLButtonElement).click();
     expect(sesion.usuario()).toBeNull();
     expect(navegar).toHaveBeenCalledWith(['/entrar']);
+  });
+
+  it('el enlace Publicar aviso solo lo ve el profesorado', async () => {
+    sesion.entrar({ id: 1, nombre: 'Profe Prueba', rol: 'profesor', curso: 'X' });
+    await fixture.whenStable();
+    expect(html.querySelector('nav')?.textContent).toContain('Publicar aviso');
+
+    sesion.entrar({ id: 2, nombre: 'Alumno Prueba', rol: 'alumno', curso: 'X' });
+    await fixture.whenStable();
+    expect(html.querySelector('nav')?.textContent).toContain('Próximas fechas');
+    expect(html.querySelector('nav')?.textContent).not.toContain('Publicar aviso');
   });
 });
