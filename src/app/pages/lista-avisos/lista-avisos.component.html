@@ -11,8 +11,23 @@
   } @else if (!avisosService.cargado()) {
     <p class="mensaje caja-pop" role="status">Cargando avisos…</p>
   } @else {
+    <app-filtro-avisos
+      [modulos]="avisosService.modulos()"
+      [total]="avisosService.avisos().length"
+      [mostrados]="avisosFiltrados().length"
+      [(moduloElegido)]="moduloElegido"
+      [(tipoElegido)]="tipoElegido"
+    />
+
+    @if (avisosFiltrados().length === 0) {
+      <div class="mensaje caja-pop">
+        <p>No hay avisos con esos filtros.</p>
+        <button type="button" class="boton" (click)="quitarFiltros()">Quitar filtros</button>
+      </div>
+    }
+
     <ul class="lista">
-      @for (aviso of avisosService.avisosOrdenados(); track aviso.id) {
+      @for (aviso of avisosFiltrados(); track aviso.id) {
         <li>
           <app-tarjeta-aviso
             [aviso]="aviso"

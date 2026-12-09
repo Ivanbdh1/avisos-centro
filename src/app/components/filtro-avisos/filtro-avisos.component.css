@@ -1,0 +1,87 @@
+.filtros {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label,
+.etiqueta-campo {
+  font-weight: 700;
+  color: var(--noche);
+}
+
+select {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: 500 1rem var(--fuente-texto);
+  color: var(--texto);
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 12px;
+}
+
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Botón con el color de su tipo; al elegirlo se rellena del color fuerte */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: 700 0.9rem var(--fuente-texto);
+  color: var(--texto);
+  background: var(--tinte-tipo);
+  border: 2px solid var(--color-tipo);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--blanco);
+  background: var(--color-tipo);
+  border-color: var(--noche);
+  box-shadow: 3px 3px 0 var(--noche);
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.resumen p {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .filtros {
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+  }
+
+  .resumen {
+    grid-column: 1 / -1;
+  }
+}
