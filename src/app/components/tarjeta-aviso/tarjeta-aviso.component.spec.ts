@@ -1,0 +1,70 @@
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import { LOCALE_ID } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Aviso } from '../../models/aviso';
+import { TarjetaAviso } from './tarjeta-aviso.component';
+
+registerLocaleData(localeEs);
+
+// Aviso de prueba inventado
+const avisoDePrueba: Aviso = {
+  id: 1,
+  titulo: 'Examen de prueba',
+  descripcion: 'Entra el tema 3.',
+  tipo: 'examen',
+  idModulo: 1,
+  idAutor: 1,
+  fechaPublicacion: '2026-12-08',
+  fechaEvento: '2026-12-16',
+  urgente: false,
+};
+
+describe('TarjetaAviso', () => {
+  let fixture: ComponentFixture<TarjetaAviso>;
+  let html: HTMLElement;
+
+  // Pinta la tarjeta con el aviso indicado
+  async function pintar(aviso: Aviso) {
+    fixture = TestBed.createComponent(TarjetaAviso);
+    fixture.componentRef.setInput('aviso', aviso);
+    fixture.componentRef.setInput('nombreModulo', 'Desarrollo web en entorno cliente');
+    fixture.componentRef.setInput('nombreAutor', 'Marta Soler Vidal');
+    await fixture.whenStable();
+    html = fixture.nativeElement as HTMLElement;
+  }
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TarjetaAviso],
+      providers: [{ provide: LOCALE_ID, useValue: 'es' }],
+    }).compileComponents();
+  });
+
+  it('muestra título, descripción, módulo, autor, fecha e icono del tipo', async () => {
+    await pintar(avisoDePrueba);
+    const texto = html.textContent ?? '';
+    expect(html.querySelector('h3')?.textContent).toContain('Examen de prueba');
+    expect(texto).toContain('Entra el tema 3.');
+    expect(texto).toContain('Desarrollo web en entorno cliente');
+    expect(texto).toContain('Marta Soler Vidal');
+    expect(texto).toContain('8 dic 2026');
+    expect(texto).toContain('Examen'); // etiqueta del tipo
+    expect(html.querySelector('app-icono svg')).not.toBeNull();
+  });
+
+  it('muestra la fecha del evento solo en entregas y exámenes', async () => {
+    await pintar(avisoDePrueba);
+    expect(html.textContent).toContain('Día del examen');
+    expect(html.textContent).toContain('16 diciembre 2026');
+
+    await pintar({ ...avisoDePrueba, tipo: 'general', idModulo: null, fechaEvento: undefined });
+    expect(html.querySelector('.evento')).toBeNull();
+  });
+
+  it('pone el color de su tipo en la tarjeta', async () => {
+    await pintar(avisoDePrueba);
+    const tarjeta = html.querySelector('article') as HTMLElement;
+    expect(tarjeta.style.getPropertyValue('--color-tipo')).toBe('var(--tipo-examen)');
+  });
+});

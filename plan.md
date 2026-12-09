@@ -27,8 +27,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 
 ## Fase 3. Funcionalidades
 
-- [ ] T6. (H1) Crear el componente `tarjeta-aviso` y el componente `icono`.
+- [x] T6. (H1) Crear el componente `tarjeta-aviso` y el componente `icono`.
   - Aceptación: con un aviso de prueba, la tarjeta muestra título, descripción, módulo, fecha y el icono de su tipo.
+  - Comprobado: `tarjeta-aviso.component.spec.ts`: con un aviso de prueba la tarjeta muestra título, descripción, módulo, autor, fecha de publicación ("8 dic 2026"), el icono SVG de su tipo y su color (`--color-tipo`); la fecha del evento solo sale en entregas y exámenes; `icono.component.spec.ts` comprueba que los 6 tipos dibujan un SVG decorativo; `ng test --no-watch` (15 pruebas) y `ng build` pasan. Se verá en pantalla en T7.
 - [ ] T7. (H1) Crear la página `lista-avisos` con rutas y mostrar todos los avisos ordenados por fecha.
   - Aceptación: en http://localhost:4200 se ven los avisos del JSON, el más reciente primero.
 - [ ] T8. Crear `sesion.service`, la página `entrar` y el componente `cabecera` para elegir usuario de ejemplo.

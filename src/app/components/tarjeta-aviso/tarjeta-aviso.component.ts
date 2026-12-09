@@ -1,0 +1,27 @@
+import { DatePipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { Aviso, ETIQUETAS_TIPO } from '../../models/aviso';
+import { Icono } from '../icono/icono.component';
+
+// Tarjeta que muestra un aviso. Recibe los datos desde la página que la usa.
+@Component({
+  imports: [DatePipe, Icono],
+  selector: 'app-tarjeta-aviso',
+  styleUrl: './tarjeta-aviso.component.css',
+  templateUrl: './tarjeta-aviso.component.html',
+})
+export class TarjetaAviso {
+  readonly aviso = input.required<Aviso>();
+  readonly nombreModulo = input('Todo el centro'); // los avisos "general" no tienen módulo
+  readonly nombreAutor = input('');
+
+  // Texto del tipo ("Cambio de aula", "Examen"...)
+  etiquetaTipo(): string {
+    return ETIQUETAS_TIPO[this.aviso().tipo];
+  }
+
+  // Texto de la fecha del evento según el tipo
+  etiquetaEvento(): string {
+    return this.aviso().tipo === 'examen' ? 'Día del examen' : 'Fecha límite';
+  }
+}

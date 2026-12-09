@@ -17,3 +17,6 @@ firma esa tarea (se rota entre los 5 integrantes).
 - T3: fuentes descargadas a `public/fonts/` (sin CDN), variables de color y reglas base en `styles.css`. Se sustituyó la página de bienvenida de Angular por un encabezado provisional y se actualizó la prueba del componente raíz.
 - T4: datos de ejemplo inventados (16 avisos, 6 módulos, 5 usuarios) y una prueba que comprueba que siguen el modelo. **Hueco detectado:** la ficha dice "sus módulos" pero no hay relación profesor–módulo; se aclaró en `AGENTS.md` (apartado 4) que puede publicar en cualquier módulo y solo edita/borra lo suyo.
 - T5: `AvisosService` creado con `ng generate service`. El CLI pone la clase como `Avisos` (sin sufijo `Service`) aunque el archivo sea `avisos.service.ts`; se renombró a mano a `AvisosService`. Prueba con `HttpTestingController` siguiendo la skill `testing-angular`.
+
+## Sesión 3 · 2026-12-09 · Funcionalidades H1 (T6 y T7)
+- T6: componentes `icono` y `tarjeta-aviso` creados con `ng generate`. El CLI da nombre de clase sin sufijo (`TarjetaAviso`, `Icono`) aunque los archivos lleven `.component`; se dejó así en componentes y páginas y se documentó en `AGENTS.md`. Fechas en español con `registerLocaleData` + `LOCALE_ID`.

@@ -19,3 +19,16 @@ export interface Aviso {
   fechaEvento?: string; // AAAA-MM-DD, solo en entregas y exámenes
   urgente: boolean;
 }
+
+// Texto que se muestra al usuario para cada tipo de aviso
+export const ETIQUETAS_TIPO: Record<TipoAviso, string> = {
+  cambio_aula: 'Cambio de aula',
+  cambio_horario: 'Cambio de horario',
+  ausencia: 'Ausencia',
+  entrega: 'Entrega',
+  examen: 'Examen',
+  general: 'General',
+};
+
+// Lista de todos los tipos (para recorrerlos en filtros y formularios)
+export const TIPOS_AVISO = Object.keys(ETIQUETAS_TIPO) as TipoAviso[];
