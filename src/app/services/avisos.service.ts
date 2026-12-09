@@ -2,11 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Aviso } from '../models/aviso';
+import { AvisoLeido } from '../models/aviso-leido';
 import { Modulo } from '../models/modulo';
 import { Usuario } from '../models/usuario';
 
 // Claves con las que se guarda información en el navegador (localStorage)
 const CLAVE_AVISOS = 'avisoscentro.avisos';
+const CLAVE_LEIDOS = 'avisoscentro.leidos';
 
 // Devuelve la fecha de hoy con el formato AAAA-MM-DD
 export function fechaHoy(): string {
@@ -14,6 +16,12 @@ export function fechaHoy(): string {
   const mes = String(hoy.getMonth() + 1).padStart(2, '0');
   const dia = String(hoy.getDate()).padStart(2, '0');
   return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
+// Lee del navegador los avisos que cada usuario ha marcado como leídos
+function leerLeidosGuardados(): AvisoLeido[] {
+  const guardados = localStorage.getItem(CLAVE_LEIDOS);
+  return guardados ? (JSON.parse(guardados) as AvisoLeido[]) : [];
 }
 
 // Servicio que se encarga de los datos: lee los JSON de ejemplo y guarda los cambios
@@ -27,6 +35,7 @@ export class AvisosService {
   readonly avisos = signal<Aviso[]>([]);
   readonly modulos = signal<Modulo[]>([]);
   readonly usuarios = signal<Usuario[]>([]);
+  readonly leidos = signal<AvisoLeido[]>(leerLeidosGuardados()); // qué avisos ha leído cada usuario
   readonly cargado = signal(false);
   readonly errorCarga = signal(false); // true si no se pudieron leer los datos
 
@@ -72,6 +81,21 @@ export class AvisosService {
     this.avisos.update((lista) => [...lista, nuevo]);
     this.guardarAvisos();
     return nuevo;
+  }
+
+  // ¿Este usuario ha marcado este aviso como leído?
+  estaLeido(idUsuario: number, idAviso: number): boolean {
+    return this.leidos().some((l) => l.idUsuario === idUsuario && l.idAviso === idAviso);
+  }
+
+  // Marca un aviso como leído para un usuario (si ya lo estaba, no hace nada)
+  marcarLeido(idUsuario: number, idAviso: number): void {
+    if (this.estaLeido(idUsuario, idAviso)) {
+      return;
+    }
+    const nuevo: AvisoLeido = { idUsuario, idAviso, fechaLectura: fechaHoy() };
+    this.leidos.update((lista) => [...lista, nuevo]);
+    localStorage.setItem(CLAVE_LEIDOS, JSON.stringify(this.leidos()));
   }
 
   // Guarda en el navegador la lista actual de avisos

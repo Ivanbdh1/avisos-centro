@@ -5,6 +5,8 @@ import localeEs from '@angular/common/locales/es';
 import { LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Aviso } from '../../models/aviso';
+import { Usuario } from '../../models/usuario';
+import { SesionService } from '../../services/sesion.service';
 import { ListaAvisos } from './lista-avisos.component';
 
 registerLocaleData(localeEs);
@@ -18,6 +20,12 @@ const avisosDePrueba: Aviso[] = [
 
 // Espera a que el servicio termine de cargar (usa promesas que Angular no controla)
 const esperarCarga = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+// Usuarios de prueba inventados
+const usuariosDePrueba = [
+  { id: 1, nombre: 'Profe Prueba', rol: 'profesor', curso: 'X' },
+  { id: 2, nombre: 'Alumna Prueba', rol: 'alumno', curso: '2º DAW' },
+];
 
 describe('ListaAvisos', () => {
   let fixture: ComponentFixture<ListaAvisos>;
@@ -63,7 +71,7 @@ describe('ListaAvisos', () => {
       { id: 1, nombre: 'Módulo de prueba', curso: '2º DAW' },
       { id: 2, nombre: 'Otro módulo', curso: '2º DAW' },
     ]);
-    httpMock.expectOne('datos/usuarios.json').flush([]);
+    httpMock.expectOne('datos/usuarios.json').flush(usuariosDePrueba);
     httpMock.expectOne('datos/avisos.json').flush(avisosDePrueba);
     await esperarCarga();
     await fixture.whenStable();
@@ -102,5 +110,28 @@ describe('ListaAvisos', () => {
     await fixture.whenStable();
     expect(titulosPintados()).toEqual([]);
     expect(html.textContent).toContain('No hay avisos con esos filtros');
+  });
+
+  it('el alumno ve cuántos avisos le quedan por leer y baja al marcar uno como leído', async () => {
+    await cargarDatosDePrueba();
+    TestBed.inject(SesionService).entrar(usuariosDePrueba[1] as Usuario);
+    await fixture.whenStable();
+    const html = fixture.nativeElement as HTMLElement;
+    expect(html.querySelector('.contador')?.textContent).toContain('Te quedan 3 avisos sin leer');
+
+    (html.querySelector('.boton-leido') as HTMLButtonElement).click(); // la primera tarjeta: "Reciente"
+    await fixture.whenStable();
+    expect(html.querySelector('.contador')?.textContent).toContain('Te quedan 2 avisos sin leer');
+    expect(html.querySelectorAll('article.leido').length).toBe(1);
+    expect(localStorage.getItem('avisoscentro.leidos')).toContain('"idUsuario":2');
+  });
+
+  it('el profesorado no ve ni contador ni botones de leído', async () => {
+    await cargarDatosDePrueba();
+    TestBed.inject(SesionService).entrar(usuariosDePrueba[0] as Usuario);
+    await fixture.whenStable();
+    const html = fixture.nativeElement as HTMLElement;
+    expect(html.querySelector('.contador')).toBeNull();
+    expect(html.querySelector('.boton-leido')).toBeNull();
   });
 });

@@ -39,10 +39,12 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.
   - Aceptación: con los datos de ejemplo, filtrar por un módulo muestra solo sus avisos; combinarlo con un tipo reduce más la lista; "Quitar filtros" los muestra todos.
   - Comprobado: en el navegador, entrando como alumna: sin filtros 16 de 16 avisos; módulo "Desarrollo web en entorno cliente" → 3 (coincide con el JSON); + tipo Examen → 1 ("Examen de JavaScript y DOM"); "Quitar filtros" → 16; contador "Mostrando N de 16 avisos"; 0 errores en consola; pruebas de filtro-avisos (3) y de la lista con filtros (2); `ng test --no-watch` (33 pruebas) y `ng build` pasan.
-- [ ] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.
+- [x] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.
   - Aceptación: los 3 avisos urgentes de los datos muestran el texto "URGENTE" con icono (no solo color) y los demás no.
-- [ ] T11. (H5) Marcar avisos como leídos y mostrar cuántos quedan sin leer.
+  - Comprobado: en el navegador hay exactamente 3 etiquetas "URGENTE" con icono SVG ("Mañana no hay clase de DWES", "Hoy DWEC en el Aula 2.04", "Entrega del prototipo en Figma") y las otras 13 tarjetas no la tienen; prueba en tarjeta-aviso.component.spec.ts; `ng test --no-watch` (34 pruebas) y `ng build` pasan.
+- [x] T11. (H5) Marcar avisos como leídos y mostrar cuántos quedan sin leer.
   - Aceptación: al pulsar "Marcar como leído" la tarjeta cambia de aspecto, el contador baja en 1 y sigue así tras recargar; cada alumno tiene sus propios leídos.
+  - Comprobado: en el navegador como Lucía (alumna): contador "Te quedan 16 avisos sin leer" → al pulsar "Marcar como leído" baja a 15, la tarjeta pasa a fondo blanco con "Leído" y el botón desaparece; tras recargar sigue en 15 (localStorage `avisoscentro.leidos`); como Hugo (otro alumno) siguen 16 sin leer; el profesorado no ve botones ni contador (prueba); 0 errores en consola; `ng test --no-watch` (39 pruebas) y `ng build` pasan.
 - [ ] T12. (H4) Crear la página `proximas-fechas` con entregas y exámenes futuros y los días que quedan.
   - Aceptación: solo salen avisos `entrega` y `examen` con fecha de hoy o posterior, ordenados por fecha, con texto "Faltan N días", "Mañana" u "Hoy".
 - [ ] T13. (H2) Crear la página `publicar-aviso` con formulario para que el profesor publique un aviso.

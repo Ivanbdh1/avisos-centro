@@ -67,4 +67,38 @@ describe('TarjetaAviso', () => {
     const tarjeta = html.querySelector('article') as HTMLElement;
     expect(tarjeta.style.getPropertyValue('--color-tipo')).toBe('var(--tipo-examen)');
   });
+
+  it('un aviso urgente muestra el texto URGENTE con icono; uno normal no', async () => {
+    await pintar({ ...avisoDePrueba, urgente: true });
+    const etiqueta = html.querySelector('.etiqueta-urgente');
+    expect(etiqueta?.textContent).toContain('URGENTE');
+    expect(etiqueta?.querySelector('svg')).not.toBeNull();
+    expect(html.querySelector('article')?.classList.contains('urgente')).toBe(true);
+
+    await pintar({ ...avisoDePrueba, urgente: false });
+    expect(html.querySelector('.etiqueta-urgente')).toBeNull();
+    expect(html.textContent).not.toContain('URGENTE');
+  });
+
+  it('el botón Marcar como leído avisa con el id del aviso; una vez leído se ve Leído', async () => {
+    await pintar(avisoDePrueba);
+    fixture.componentRef.setInput('puedeMarcarLeido', true);
+    await fixture.whenStable();
+    const ids: number[] = [];
+    fixture.componentInstance.alMarcarLeido.subscribe((id) => ids.push(id));
+    (html.querySelector('.boton-leido') as HTMLButtonElement).click();
+    expect(ids).toEqual([1]);
+
+    fixture.componentRef.setInput('leido', true);
+    await fixture.whenStable();
+    expect(html.querySelector('.boton-leido')).toBeNull();
+    expect(html.querySelector('.estado-leido')?.textContent).toContain('Leído');
+    expect(html.querySelector('article')?.classList.contains('leido')).toBe(true);
+  });
+
+  it('si el usuario no puede marcar (profesorado) no sale ni el botón ni el estado', async () => {
+    await pintar(avisoDePrueba);
+    expect(html.querySelector('.boton-leido')).toBeNull();
+    expect(html.querySelector('.estado-leido')).toBeNull();
+  });
 });

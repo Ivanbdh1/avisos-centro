@@ -25,12 +25,21 @@
   box-shadow: var(--sombra-pequena);
 }
 
+/* Las etiquetas (tipo y urgente) van en una fila que se parte si no caben */
+.fila-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
 /* Pegatina con el tipo de aviso */
 .etiqueta {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin: 0 0 0.75rem;
+  margin: 0;
   padding: 0.25rem 0.75rem;
   font-weight: 700;
   font-size: 0.875rem;
@@ -77,4 +86,61 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+}
+
+/* Aviso urgente: sombra roja y etiqueta roja con icono y texto */
+.tarjeta.urgente {
+  box-shadow: 6px 6px 0 var(--urgente);
+}
+
+.etiqueta-urgente {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: var(--blanco);
+  background: var(--urgente);
+  border: 2px solid var(--noche);
+  border-radius: 999px;
+  transform: rotate(1.5deg);
+  animation: pulso 1.8s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    transform: rotate(1.5deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.5deg) scale(1.08);
+  }
+}
+
+/* Botón y marca de "leído" */
+.boton-leido {
+  margin-top: 0.75rem;
+}
+
+.estado-leido {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+  color: var(--tipo-general);
+}
+
+/* Aviso leído: fondo blanco, sombra pequeña y sin pulso (el texto mantiene todo su contraste) */
+.tarjeta.leido {
+  background: var(--blanco);
+  box-shadow: var(--sombra-pequena);
+}
+
+.tarjeta.leido .etiqueta-urgente {
+  animation: none;
 }

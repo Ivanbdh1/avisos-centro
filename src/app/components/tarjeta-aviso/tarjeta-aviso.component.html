@@ -1,13 +1,24 @@
 <!-- El color del tipo llega al CSS con dos variables (--color-tipo y --tinte-tipo) -->
 <article
   class="tarjeta caja-pop"
+  [class.urgente]="aviso().urgente"
+  [class.leido]="leido()"
   [style.--color-tipo]="'var(--tipo-' + aviso().tipo + ')'"
   [style.--tinte-tipo]="'var(--tinte-' + aviso().tipo + ')'"
 >
-  <p class="etiqueta">
-    <app-icono [nombre]="aviso().tipo" [tamano]="20" />
-    {{ etiquetaTipo() }}
-  </p>
+  <div class="fila-etiquetas">
+    <p class="etiqueta">
+      <app-icono [nombre]="aviso().tipo" [tamano]="20" />
+      {{ etiquetaTipo() }}
+    </p>
+    @if (aviso().urgente) {
+      <!-- Urgente: texto + icono, no solo el color rojo -->
+      <p class="etiqueta-urgente">
+        <app-icono nombre="urgente" [tamano]="20" />
+        URGENTE
+      </p>
+    }
+  </div>
 
   <h3 class="titulo">{{ aviso().titulo }}</h3>
   <p class="descripcion">{{ aviso().descripcion }}</p>
@@ -29,4 +40,20 @@
       Publicado el <time [attr.datetime]="aviso().fechaPublicacion">{{ aviso().fechaPublicacion | date: 'd MMM y' }}</time>
     </li>
   </ul>
+
+  @if (puedeMarcarLeido()) {
+    @if (leido()) {
+      <p class="estado-leido"><app-icono nombre="check" [tamano]="20" /> Leído</p>
+    } @else {
+      <button
+        type="button"
+        class="boton boton-leido"
+        [attr.aria-label]="'Marcar como leído: ' + aviso().titulo"
+        (click)="alMarcarLeido.emit(aviso().id)"
+      >
+        <app-icono nombre="check" [tamano]="20" />
+        Marcar como leído
+      </button>
+    }
+  }
 </article>

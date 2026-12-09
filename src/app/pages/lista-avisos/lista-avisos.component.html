@@ -11,6 +11,18 @@
   } @else if (!avisosService.cargado()) {
     <p class="mensaje caja-pop" role="status">Cargando avisos…</p>
   } @else {
+    @if (sesion.esAlumno()) {
+      <p class="contador caja-pop" role="status">
+        @if (sinLeer() === 0) {
+          ¡Estás al día! No tienes avisos sin leer.
+        } @else if (sinLeer() === 1) {
+          Te queda <strong>1</strong> aviso sin leer.
+        } @else {
+          Te quedan <strong>{{ sinLeer() }}</strong> avisos sin leer.
+        }
+      </p>
+    }
+
     <app-filtro-avisos
       [modulos]="avisosService.modulos()"
       [total]="avisosService.avisos().length"
@@ -33,6 +45,9 @@
             [aviso]="aviso"
             [nombreModulo]="nombreModulo(aviso.idModulo)"
             [nombreAutor]="nombreAutor(aviso.idAutor)"
+            [leido]="estaLeido(aviso.id)"
+            [puedeMarcarLeido]="sesion.esAlumno()"
+            (alMarcarLeido)="marcarLeido($event)"
           />
         </li>
       }
