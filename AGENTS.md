@@ -147,7 +147,7 @@ se puede usar todo con teclado y el foco siempre se ve; todos los campos de form
 **Código**
 
 - Nombres de variables, funciones y clases **en español, sin tildes ni ñ** (ej. `listaAvisos`, `fechaEvento`). Comentarios **en español**.
-- Variables y funciones en `camelCase`; clases e interfaces en `PascalCase` (`Aviso`, `ListaAvisosComponent`).
+- Variables y funciones en `camelCase`; clases e interfaces en `PascalCase` (`Aviso`, `ListaAvisos`).
 - Archivos y carpetas en minúsculas con guiones (`lista-avisos`).
 - Nombres de clase: los componentes y páginas se quedan como los crea el CLI, **sin sufijo** (`TarjetaAviso` en `tarjeta-aviso.component.ts`); los servicios **con** sufijo `Service` (`AvisosService` en `avisos.service.ts`: renombra la clase que genera el CLI).
 - Componentes, servicios y páginas se crean **siempre con `ng generate`**, nunca a mano.
