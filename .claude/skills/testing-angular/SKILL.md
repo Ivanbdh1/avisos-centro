@@ -45,3 +45,14 @@ expect(html.textContent).toContain('Cambio de aula');
 - Una prueba comprueba **una** cosa y su nombre dice qué (en español): `it('ordena del más reciente al más antiguo', ...)`.
 - Limpia `localStorage` en `beforeEach` si el código lo usa.
 - Páginas con rutas: añade `provideRouter([])` a los `providers`.
+
+## Aprendido en el proyecto (T7)
+- `await fixture.whenStable()` **no espera** a las `Promise` de un servicio (por ejemplo `Promise.all` con `firstValueFrom`). Tras responder a las peticiones con `flush(...)`, espera un ciclo de eventos antes de comprobar el HTML:
+  ```ts
+  const esperarCarga = () => new Promise((resolve) => setTimeout(resolve, 0));
+  httpMock.expectOne('datos/avisos.json').flush(datos);
+  await esperarCarga();
+  await fixture.whenStable();
+  ```
+- Si no lo haces, la prueba ve la pantalla vacía (`expected [] to deeply equal [...]`) aunque el código esté bien.
+- En componentes con `DatePipe` registra el idioma en el spec: `registerLocaleData(localeEs)` y `{ provide: LOCALE_ID, useValue: 'es' }`.
