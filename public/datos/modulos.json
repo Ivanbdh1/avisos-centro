@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nombre": "Desarrollo web en entorno cliente", "curso": "2º DAW" },
+  { "id": 2, "nombre": "Desarrollo web en entorno servidor", "curso": "2º DAW" },
+  { "id": 3, "nombre": "Despliegue de aplicaciones web", "curso": "2º DAW" },
+  { "id": 4, "nombre": "Diseño de interfaces web", "curso": "2º DAW" },
+  { "id": 5, "nombre": "Empresa e iniciativa emprendedora", "curso": "2º DAW" },
+  { "id": 6, "nombre": "Itinerario para la empleabilidad", "curso": "2º DAW" }
+]

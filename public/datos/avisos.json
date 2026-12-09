@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "titulo": "Hoy DWEC en el Aula 2.04",
+    "descripcion": "La clase de hoy (10:30 a 12:20) se da en el Aula 2.04, no en la habitual, por obras en el techo. Llevad el portátil.",
+    "tipo": "cambio_aula",
+    "idModulo": 1,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-09",
+    "urgente": true
+  },
+  {
+    "id": 2,
+    "titulo": "Mañana no hay clase de DWES",
+    "descripcion": "Javier Peña no puede venir mañana. La sesión de DWES se recupera el viernes a última hora.",
+    "tipo": "ausencia",
+    "idModulo": 2,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-09",
+    "urgente": true
+  },
+  {
+    "id": 3,
+    "titulo": "Entrega del prototipo en Figma",
+    "descripcion": "Subid el enlace al prototipo de la web del proyecto (versión móvil y escritorio) a la plataforma antes de las 23:59.",
+    "tipo": "entrega",
+    "idModulo": 4,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-07",
+    "fechaEvento": "2026-12-11",
+    "urgente": true
+  },
+  {
+    "id": 4,
+    "titulo": "Examen de JavaScript y DOM",
+    "descripcion": "Entra todo lo visto en las unidades 4 y 5: eventos, DOM y fetch. Se puede llevar un folio con apuntes escritos a mano.",
+    "tipo": "examen",
+    "idModulo": 1,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-08",
+    "fechaEvento": "2026-12-16",
+    "urgente": false
+  },
+  {
+    "id": 5,
+    "titulo": "El viernes empezamos a las 9:25",
+    "descripcion": "La clase de Despliegue del viernes se retrasa una hora: empieza a las 9:25 en lugar de a las 8:30.",
+    "tipo": "cambio_horario",
+    "idModulo": 3,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-08",
+    "urgente": false
+  },
+  {
+    "id": 6,
+    "titulo": "EIE se adelanta el miércoles 16",
+    "descripcion": "Por la reunión de profesorado, la clase de Empresa e iniciativa emprendedora del miércoles 16 empieza a las 11:30.",
+    "tipo": "cambio_horario",
+    "idModulo": 5,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-07",
+    "urgente": false
+  },
+  {
+    "id": 7,
+    "titulo": "Entrega del CRUD con PHP",
+    "descripcion": "Entrega del proyecto de gestión de productos con PHP y MySQL. Hay que subir el código y un vídeo corto de la demo.",
+    "tipo": "entrega",
+    "idModulo": 2,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-04",
+    "fechaEvento": "2026-12-18",
+    "urgente": false
+  },
+  {
+    "id": 8,
+    "titulo": "Fiesta de Navidad del centro",
+    "descripcion": "El viernes 18 de diciembre las clases terminan a las 12:20 y a partir de entonces hay actividades en el patio.",
+    "tipo": "general",
+    "idModulo": null,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-05",
+    "urgente": false
+  },
+  {
+    "id": 9,
+    "titulo": "Tutoría de DWES en el laboratorio 1.03",
+    "descripcion": "Las tutorías de dudas de DWES de esta semana son en el laboratorio 1.03 (planta baja), a las 13:30.",
+    "tipo": "cambio_aula",
+    "idModulo": 2,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-04",
+    "urgente": false
+  },
+  {
+    "id": 10,
+    "titulo": "Examen de Docker y despliegue",
+    "descripcion": "Examen práctico en el aula de informática: contenedores, imágenes y docker compose. Traed el usuario del aula.",
+    "tipo": "examen",
+    "idModulo": 3,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-03",
+    "fechaEvento": "2026-12-21",
+    "urgente": false
+  },
+  {
+    "id": 11,
+    "titulo": "El tablón del pasillo se retira",
+    "descripcion": "A partir de ahora los avisos del centro se publican aquí, en AvisosCentro. Ya no hace falta mirar el tablón ni los grupos de mensajería.",
+    "tipo": "general",
+    "idModulo": null,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-03",
+    "urgente": false
+  },
+  {
+    "id": 12,
+    "titulo": "Recuperación de la clase de DIW",
+    "descripcion": "La clase de Diseño de interfaces que se perdió por ausencia se recupera el lunes 14 en la última hora.",
+    "tipo": "ausencia",
+    "idModulo": 4,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-02",
+    "urgente": false
+  },
+  {
+    "id": 13,
+    "titulo": "Entrega del plan de empresa",
+    "descripcion": "Entrega en PDF del plan de empresa del proyecto en grupo: idea, análisis de mercado y plan económico.",
+    "tipo": "entrega",
+    "idModulo": 5,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-01",
+    "fechaEvento": "2026-12-23",
+    "urgente": false
+  },
+  {
+    "id": 14,
+    "titulo": "Examen de accesibilidad y diseño responsive",
+    "descripcion": "Entran las pautas WCAG, el diseño móvil primero y media queries. Se hace en el aula con el ordenador.",
+    "tipo": "examen",
+    "idModulo": 4,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-06",
+    "fechaEvento": "2027-01-14",
+    "urgente": false
+  },
+  {
+    "id": 15,
+    "titulo": "Presentación y demo del proyecto con IA",
+    "descripcion": "Cada equipo dispone de 15 minutos: el proyecto, AGENTS.md, plan.md, skills y demostración en directo con datos de prueba.",
+    "tipo": "entrega",
+    "idModulo": 6,
+    "idAutor": 2,
+    "fechaPublicacion": "2026-12-01",
+    "fechaEvento": "2027-01-12",
+    "urgente": false
+  },
+  {
+    "id": 16,
+    "titulo": "Ejercicios de eventos de JavaScript",
+    "descripcion": "Entrega de la relación de ejercicios 5 (addEventListener, delegación de eventos y formularios).",
+    "tipo": "entrega",
+    "idModulo": 1,
+    "idAutor": 1,
+    "fechaPublicacion": "2026-12-09",
+    "fechaEvento": "2026-12-12",
+    "urgente": false
+  }
+]

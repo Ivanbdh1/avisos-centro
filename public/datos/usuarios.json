@@ -1,0 +1,7 @@
+[
+  { "id": 1, "nombre": "Marta Soler Vidal", "rol": "profesor", "curso": "Profesorado DAW" },
+  { "id": 2, "nombre": "Javier Peña Ortega", "rol": "profesor", "curso": "Profesorado DAW" },
+  { "id": 3, "nombre": "Lucía Navarro Gil", "rol": "alumno", "curso": "2º DAW" },
+  { "id": 4, "nombre": "Hugo Ramírez Sanz", "rol": "alumno", "curso": "2º DAW" },
+  { "id": 5, "nombre": "Carmen Ortiz Lara", "rol": "alumno", "curso": "2º DAW" }
+]

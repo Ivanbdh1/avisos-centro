@@ -18,8 +18,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 
 ## Fase 2. Datos
 
-- [ ] T4. Crear los datos de ejemplo `avisos.json`, `modulos.json` y `usuarios.json` en `public/datos/`.
+- [x] T4. Crear los datos de ejemplo `avisos.json`, `modulos.json` y `usuarios.json` en `public/datos/`.
   - Aceptación: son JSON válidos; hay 6 módulos, 2 profesores, 3 alumnos y al menos 14 avisos que incluyen los 6 tipos y 3 urgentes; solo hay `fechaEvento` en `entrega` y `examen`.
+  - Comprobado: `node` valida los 3 JSON: 6 módulos, 2 profesores, 3 alumnos, 16 avisos con los 6 tipos y 3 urgentes, `fechaEvento` solo en entrega y examen; la prueba `datos-ejemplo.spec.ts` (5 pruebas) comprueba lo mismo; `ng test --no-watch` (7 pruebas) y `ng build` pasan.
 - [ ] T5. Crear `avisos.service` que lee los JSON con `HttpClient` y guarda los cambios en `localStorage`.
   - Aceptación: una prueba comprueba que, con 3 avisos de prueba, el servicio devuelve 3 ordenados del más reciente al más antiguo; otra, que publicar un aviso lo añade y sobrevive a recargar.
 
