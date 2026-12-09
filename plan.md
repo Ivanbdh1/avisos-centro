@@ -1,0 +1,56 @@
+# Plan del proyecto: AvisosCentro
+
+Reglas: una tarea cada vez, en orden. Se marca `- [x]` solo cuando se cumple el criterio de aceptación
+y pasan `ng test --no-watch` y `ng build`. Debajo de cada tarea terminada se escribe `Comprobado:`.
+Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
+
+## Fase 1. Preparación
+
+- [ ] T1. Crear el proyecto Angular con `ng new` y comprobar que arranca con `ng serve`.
+  - Aceptación: `ng serve` compila y la página carga en http://localhost:4200; `ng build` y `ng test --no-watch` pasan.
+- [ ] T2. Crear los modelos `Aviso`, `Usuario`, `Modulo` y `AvisoLeido` en `src/app/models/`.
+  - Aceptación: existen 4 interfaces con los campos de `AGENTS.md` (apartado 4) y `ng build` compila.
+- [ ] T3. Crear los estilos globales (variables de color, fuentes en local y reglas base) en `src/styles.css`.
+  - Aceptación: las fuentes están en `public/fonts/`, el texto usa Inter y los títulos Bricolage Grotesque sin pedir nada a internet, y `<html lang="es">`.
+
+## Fase 2. Datos
+
+- [ ] T4. Crear los datos de ejemplo `avisos.json`, `modulos.json` y `usuarios.json` en `public/datos/`.
+  - Aceptación: son JSON válidos; hay 6 módulos, 2 profesores, 3 alumnos y al menos 14 avisos que incluyen los 6 tipos y 3 urgentes; solo hay `fechaEvento` en `entrega` y `examen`.
+- [ ] T5. Crear `avisos.service` que lee los JSON con `HttpClient` y guarda los cambios en `localStorage`.
+  - Aceptación: una prueba comprueba que, con 3 avisos de prueba, el servicio devuelve 3 ordenados del más reciente al más antiguo; otra, que publicar un aviso lo añade y sobrevive a recargar.
+
+## Fase 3. Funcionalidades
+
+- [ ] T6. (H1) Crear el componente `tarjeta-aviso` y el componente `icono`.
+  - Aceptación: con un aviso de prueba, la tarjeta muestra título, descripción, módulo, fecha y el icono de su tipo.
+- [ ] T7. (H1) Crear la página `lista-avisos` con rutas y mostrar todos los avisos ordenados por fecha.
+  - Aceptación: en http://localhost:4200 se ven los avisos del JSON, el más reciente primero.
+- [ ] T8. Crear `sesion.service`, la página `entrar` y el componente `cabecera` para elegir usuario de ejemplo.
+  - Aceptación: sin usuario elegido se redirige a `/entrar`; al elegir "alumno/a" o "profesor/a" se va a la lista y la cabecera muestra el nombre y el rol; "Salir" vuelve a `/entrar`.
+- [ ] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.
+  - Aceptación: con los datos de ejemplo, filtrar por un módulo muestra solo sus avisos; combinarlo con un tipo reduce más la lista; "Quitar filtros" los muestra todos.
+- [ ] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.
+  - Aceptación: los 3 avisos urgentes de los datos muestran el texto "URGENTE" con icono (no solo color) y los demás no.
+- [ ] T11. (H5) Marcar avisos como leídos y mostrar cuántos quedan sin leer.
+  - Aceptación: al pulsar "Marcar como leído" la tarjeta cambia de aspecto, el contador baja en 1 y sigue así tras recargar; cada alumno tiene sus propios leídos.
+- [ ] T12. (H4) Crear la página `proximas-fechas` con entregas y exámenes futuros y los días que quedan.
+  - Aceptación: solo salen avisos `entrega` y `examen` con fecha de hoy o posterior, ordenados por fecha, con texto "Faltan N días", "Mañana" u "Hoy".
+- [ ] T13. (H2) Crear la página `publicar-aviso` con formulario para que el profesor publique un aviso.
+  - Aceptación: con rol profesor se publica un aviso con título, descripción, tipo y módulo (y fecha si es entrega o examen) y aparece el primero en la lista; con rol alumno la página no está disponible; los campos vacíos muestran error.
+- [ ] T14. (H2) Permitir al profesor editar y borrar sus propios avisos.
+  - Aceptación: el profesor ve "Editar" y "Borrar" solo en sus avisos; editar cambia el aviso en la lista; borrar lo quita; el alumno no ve esos botones.
+
+## Fase 4. Diseño
+
+- [ ] T15. Aplicar el diseño "tablón de avisos pop": cabecera llamativa, tarjetas por colores, animaciones suaves.
+  - Aceptación: se cumplen los patrones de `AGENTS.md` (apartado 6): colores por tipo, sombras duras, cabecera azul noche, `prefers-reduced-motion` respetado.
+- [ ] T16. Revisar accesibilidad y adaptación a móvil (360 px), tablet y ordenador.
+  - Aceptación: sin desbordes horizontales a 360 px; contraste ≥ 4,5:1 en todas las combinaciones de color de texto; botones ≥ 44 px; se puede recorrer todo con el teclado.
+
+## Fase 5. Cierre
+
+- [ ] T17. Escribir el `README.md` con cómo instalar y arrancar la aplicación.
+  - Aceptación: siguiendo solo el README desde una carpeta limpia (`npm install` y `ng serve`) la aplicación arranca.
+- [ ] T18. Revisión final: completar `SKILLS.md` y `DIARIO.md` y comprobarlo todo.
+  - Aceptación: `ng test --no-watch` y `ng build` pasan, el recorrido completo de H1–H5 funciona sin errores en consola y `SKILLS.md` indica el efecto real de cada skill.
