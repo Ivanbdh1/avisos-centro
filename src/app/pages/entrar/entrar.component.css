@@ -67,7 +67,7 @@
 }
 
 .profesor .avatar {
-  background: #dce9f8;
+  background: var(--tinte-cambio_aula);
 }
 
 .texto {

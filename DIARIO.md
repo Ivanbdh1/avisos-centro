@@ -37,6 +37,8 @@ firma esa tarea (se rota entre los 5 integrantes).
 - T17: `README.md` escrito (el generado por `ng new` se sustituyó). **Se probó de verdad** clonando el repo de GitHub en una carpeta limpia y siguiendo solo el README: `npm install`, `ng test --no-watch` (59), `ng build` y `ng serve` funcionan. `npm install` muestra avisos de scripts opcionales de `lmdb`/`msgpackr-extract` (cachés nativas); no son errores.
 - T18: revisión final. Recorrido integral con datos limpios en el navegador, contrastado con el JSON: H1 (16 avisos, orden correcto), H2 (Javier publica un examen y sale el primero y en Próximas fechas), H3 (módulo 2 → 3 avisos; + Entrega → 1), H4 (8 fechas, la más cercana "Faltan 2 días") y H5 (3 urgentes; sin leer 16 → 15). 0 errores en consola. `SKILLS.md` completado con los efectos reales.
 
+- Revisión final de la skill `diseno-avisoscentro`: un `grep` de hexadecimales en `src/app` encontró uno suelto en T8 (`#dce9f8`); el agente había escrito antes en `SKILLS.md` que no había ninguno, sin comprobarlo. Se corrigió el código y el texto.
+
 ## Resumen del desarrollo
 
 - **Tareas:** 18 completadas de 18 planificadas, cada una con su criterio comprobado en `plan.md`.
