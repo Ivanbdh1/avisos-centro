@@ -1,0 +1,23 @@
+<header class="cabecera">
+  <a class="logo" routerLink="/" aria-label="AvisosCentro, ir a la lista de avisos">
+    <app-icono nombre="general" [tamano]="30" />
+    <span>AvisosCentro</span>
+  </a>
+
+  @if (sesion.usuario(); as usuario) {
+    <nav class="menu" aria-label="Principal">
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Avisos</a>
+    </nav>
+
+    <div class="usuario">
+      <p class="quien">
+        <strong>{{ usuario.nombre }}</strong>
+        <span class="rol">{{ usuario.rol === 'profesor' ? 'Profesor/a' : 'Alumno/a' }}</span>
+      </p>
+      <button type="button" class="boton boton-claro" (click)="salir()">
+        <app-icono nombre="salir" [tamano]="20" />
+        Salir
+      </button>
+    </div>
+  }
+</header>

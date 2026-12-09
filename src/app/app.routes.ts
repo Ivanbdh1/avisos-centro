@@ -1,7 +1,10 @@
 import { Routes } from '@angular/router';
+import { Entrar } from './pages/entrar/entrar.component';
 import { ListaAvisos } from './pages/lista-avisos/lista-avisos.component';
+import { sesionGuard } from './services/sesion.guard';
 
 export const routes: Routes = [
-  { path: '', component: ListaAvisos },
+  { path: 'entrar', component: Entrar },
+  { path: '', component: ListaAvisos, canActivate: [sesionGuard] }, // sin usuario va a /entrar
   { path: '**', redirectTo: '' }, // cualquier ruta desconocida vuelve a la lista
 ];

@@ -1,0 +1,86 @@
+.pagina {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.subtitulo {
+  font-size: 1.125rem;
+  max-width: 40rem;
+}
+
+.mensaje {
+  padding: 1.25rem;
+  font-weight: 600;
+}
+
+.grupos {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.usuarios {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada usuario es un botón grande (mínimo 44 px de alto) */
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 1rem;
+  font: inherit;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.usuario:hover {
+  transform: translate(3px, 3px);
+  box-shadow: var(--sombra-pequena);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  font: 800 1.25rem var(--fuente-titulos);
+  color: var(--texto);
+  border: var(--borde);
+  border-radius: 50%;
+}
+
+.alumno .avatar {
+  background: var(--naranja);
+}
+
+.profesor .avatar {
+  background: #dce9f8;
+}
+
+.texto {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.texto strong {
+  font-size: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .usuarios {
+    grid-template-columns: 1fr 1fr;
+  }
+}
