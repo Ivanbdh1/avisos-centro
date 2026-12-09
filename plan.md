@@ -27,10 +27,12 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 
 ## Fase 3. Funcionalidades
 
-- [ ] T6. (H1) Crear el componente `tarjeta-aviso` y el componente `icono`.
+- [x] T6. (H1) Crear el componente `tarjeta-aviso` y el componente `icono`.
   - Aceptación: con un aviso de prueba, la tarjeta muestra título, descripción, módulo, fecha y el icono de su tipo.
-- [ ] T7. (H1) Crear la página `lista-avisos` con rutas y mostrar todos los avisos ordenados por fecha.
+  - Comprobado: `tarjeta-aviso.component.spec.ts`: con un aviso de prueba la tarjeta muestra título, descripción, módulo, autor, fecha de publicación ("8 dic 2026"), el icono SVG de su tipo y su color (`--color-tipo`); la fecha del evento solo sale en entregas y exámenes; `icono.component.spec.ts` comprueba que los 6 tipos dibujan un SVG decorativo; `ng test --no-watch` (15 pruebas) y `ng build` pasan. Se verá en pantalla en T7.
+- [x] T7. (H1) Crear la página `lista-avisos` con rutas y mostrar todos los avisos ordenados por fecha.
   - Aceptación: en http://localhost:4200 se ven los avisos del JSON, el más reciente primero.
+  - Comprobado: en el navegador (`ng serve`) http://localhost:4200 muestra los 16 avisos con el más reciente primero ("Ejercicios de eventos de JavaScript", 9 dic); a 360 px no hay desbordamiento (scrollWidth 339 < 354); 0 errores en consola; `lista-avisos.component.spec.ts` (orden Reciente, Medio, Antiguo y mensaje de error); `ng test --no-watch` (18 pruebas) y `ng build` pasan.
 - [ ] T8. Crear `sesion.service`, la página `entrar` y el componente `cabecera` para elegir usuario de ejemplo.
   - Aceptación: sin usuario elegido se redirige a `/entrar`; al elegir "alumno/a" o "profesor/a" se va a la lista y la cabecera muestra el nombre y el rol; "Salir" vuelve a `/entrar`.
 - [ ] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.

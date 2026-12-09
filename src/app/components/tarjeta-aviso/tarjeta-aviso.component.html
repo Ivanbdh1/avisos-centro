@@ -1,0 +1,32 @@
+<!-- El color del tipo llega al CSS con dos variables (--color-tipo y --tinte-tipo) -->
+<article
+  class="tarjeta caja-pop"
+  [style.--color-tipo]="'var(--tipo-' + aviso().tipo + ')'"
+  [style.--tinte-tipo]="'var(--tinte-' + aviso().tipo + ')'"
+>
+  <p class="etiqueta">
+    <app-icono [nombre]="aviso().tipo" [tamano]="20" />
+    {{ etiquetaTipo() }}
+  </p>
+
+  <h3 class="titulo">{{ aviso().titulo }}</h3>
+  <p class="descripcion">{{ aviso().descripcion }}</p>
+
+  @if (aviso().fechaEvento) {
+    <p class="evento">
+      <app-icono nombre="calendario" [tamano]="20" />
+      {{ etiquetaEvento() }}: <strong>{{ aviso().fechaEvento | date: "EEEE d 'de' MMMM 'de' y" }}</strong>
+    </p>
+  }
+
+  <ul class="datos">
+    <li><app-icono nombre="modulo" [tamano]="18" /> {{ nombreModulo() }}</li>
+    @if (nombreAutor()) {
+      <li><app-icono nombre="usuario" [tamano]="18" /> {{ nombreAutor() }}</li>
+    }
+    <li>
+      <app-icono nombre="campana" [tamano]="18" />
+      Publicado el <time [attr.datetime]="aviso().fechaPublicacion">{{ aviso().fechaPublicacion | date: 'd MMM y' }}</time>
+    </li>
+  </ul>
+</article>

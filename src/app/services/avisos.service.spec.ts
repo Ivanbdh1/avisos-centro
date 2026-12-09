@@ -44,6 +44,16 @@ describe('AvisosService', () => {
     expect(servicio.avisosOrdenados().map((a) => a.titulo)).toEqual(['Reciente', 'Medio', 'Antiguo']);
   });
 
+  it('si falla la lectura de los datos, marca errorCarga y no se cae', async () => {
+    const carga = servicio.cargarDatos();
+    httpMock.expectOne('datos/modulos.json').flush(null, { status: 500, statusText: 'Error' });
+    httpMock.expectOne('datos/usuarios.json').flush([]);
+    httpMock.expectOne('datos/avisos.json').flush([]);
+    await carga;
+    expect(servicio.errorCarga()).toBe(true);
+    expect(servicio.cargado()).toBe(false);
+  });
+
   it('publicar un aviso lo añade con id nuevo y fecha de hoy', async () => {
     const carga = servicio.cargarDatos();
     responderJson(true);

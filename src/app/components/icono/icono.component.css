@@ -1,0 +1,12 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor; /* toma el color del texto donde se use */
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
