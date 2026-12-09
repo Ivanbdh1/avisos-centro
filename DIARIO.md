@@ -35,3 +35,18 @@ firma esa tarea (se rota entre los 5 integrantes).
 - T15: diseño "tablón de avisos pop": cabecera con franjas, portada con título resaltado y cifras, formas de fondo, entrada escalonada de tarjetas y favicon SVG propio. La skill `diseno-avisoscentro` guió el uso de variables de color (sin hexadecimales sueltos en componentes; el favicon SVG es la única excepción porque no puede usar variables CSS). Al mirarlo en pantalla se vio el desplegable de módulo separado de su etiqueta y se arregló con `align-content: start`.
 - T16: revisión de accesibilidad con la skill `accesibilidad-web`. Se calculó el contraste de 34 combinaciones de color (todas ≥ 4,5:1; la más justa 5,02:1). **Fallos del agente que se encontraron y arreglaron:** (1) el anillo de foco era naranja y solo daba 2,29:1 sobre el fondo claro (mínimo 3:1): ahora es azul noche (15:1) y naranja dentro de la cabecera oscura; (2) saltaba de `h1` a `h3` sin `h2`: se añadió un `h2` oculto y una prueba; (3) **la primera auditoría de desbordamiento dio un falso "todo bien"** porque comparaba con `innerWidth` (incluye la barra de scroll). Al mirar la captura a 360 px se vio el desplegable del filtro saliéndose de su tarjeta; se midió con `clientWidth`, se encontró la causa (rejilla con columna automática) y se arregló. Se añadió la **regla 14** a `AGENTS.md`.
 - T17: `README.md` escrito (el generado por `ng new` se sustituyó). **Se probó de verdad** clonando el repo de GitHub en una carpeta limpia y siguiendo solo el README: `npm install`, `ng test --no-watch` (59), `ng build` y `ng serve` funcionan. `npm install` muestra avisos de scripts opcionales de `lmdb`/`msgpackr-extract` (cachés nativas); no son errores.
+- T18: revisión final. Recorrido integral con datos limpios en el navegador, contrastado con el JSON: H1 (16 avisos, orden correcto), H2 (Javier publica un examen y sale el primero y en Próximas fechas), H3 (módulo 2 → 3 avisos; + Entrega → 1), H4 (8 fechas, la más cercana "Faltan 2 días") y H5 (3 urgentes; sin leer 16 → 15). 0 errores en consola. `SKILLS.md` completado con los efectos reales.
+
+## Resumen del desarrollo
+
+- **Tareas:** 18 completadas de 18 planificadas, cada una con su criterio comprobado en `plan.md`.
+- **Pruebas:** 59 pruebas en 14 archivos; `ng test --no-watch` y `ng build` pasan.
+- **Reglas añadidas a `AGENTS.md` por fallos del agente:** regla 13 (T2: comprobar antes de commitear) y regla 14 (T16: medir desbordamiento con `clientWidth` y mirar una captura).
+- **Otros fallos y cómo se resolvieron:** T7 (promesas en pruebas → skill `testing-angular`), T12 (texto sin espacios → skill `accesibilidad-web`), T16 (foco con poco contraste, saltos de encabezado, desbordamiento a 360 px).
+- **Decisiones del agente no escritas en la ficha** (están en `AGENTS.md`): `localStorage` para los datos que cambian, pantalla "entrar", profesor puede publicar en cualquier módulo pero solo edita lo suyo, el formulario de publicar sirve también para editar, nombres de clase sin sufijo en componentes.
+
+## Pendiente para el equipo
+
+- **Revisión por un compañero** de cada tarea (apartado 10 de `AGENTS.md`, punto 6): todas las tareas las programó el agente y **todavía no las ha revisado ninguna persona del equipo**. Todos deben poder explicar cualquier parte del código.
+- **Confirmar o cambiar** las decisiones de la lista anterior, sobre todo la de qué módulos puede usar un profesor.
+- **Preparar la presentación y la demo** (Fase 4 del enunciado) y una grabación de respaldo.
