@@ -67,4 +67,16 @@ describe('TarjetaAviso', () => {
     const tarjeta = html.querySelector('article') as HTMLElement;
     expect(tarjeta.style.getPropertyValue('--color-tipo')).toBe('var(--tipo-examen)');
   });
+
+  it('un aviso urgente muestra el texto URGENTE con icono; uno normal no', async () => {
+    await pintar({ ...avisoDePrueba, urgente: true });
+    const etiqueta = html.querySelector('.etiqueta-urgente');
+    expect(etiqueta?.textContent).toContain('URGENTE');
+    expect(etiqueta?.querySelector('svg')).not.toBeNull();
+    expect(html.querySelector('article')?.classList.contains('urgente')).toBe(true);
+
+    await pintar({ ...avisoDePrueba, urgente: false });
+    expect(html.querySelector('.etiqueta-urgente')).toBeNull();
+    expect(html.textContent).not.toContain('URGENTE');
+  });
 });

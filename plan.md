@@ -39,8 +39,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.
   - Aceptación: con los datos de ejemplo, filtrar por un módulo muestra solo sus avisos; combinarlo con un tipo reduce más la lista; "Quitar filtros" los muestra todos.
   - Comprobado: en el navegador, entrando como alumna: sin filtros 16 de 16 avisos; módulo "Desarrollo web en entorno cliente" → 3 (coincide con el JSON); + tipo Examen → 1 ("Examen de JavaScript y DOM"); "Quitar filtros" → 16; contador "Mostrando N de 16 avisos"; 0 errores en consola; pruebas de filtro-avisos (3) y de la lista con filtros (2); `ng test --no-watch` (33 pruebas) y `ng build` pasan.
-- [ ] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.
+- [x] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.
   - Aceptación: los 3 avisos urgentes de los datos muestran el texto "URGENTE" con icono (no solo color) y los demás no.
+  - Comprobado: en el navegador hay exactamente 3 etiquetas "URGENTE" con icono SVG ("Mañana no hay clase de DWES", "Hoy DWEC en el Aula 2.04", "Entrega del prototipo en Figma") y las otras 13 tarjetas no la tienen; prueba en tarjeta-aviso.component.spec.ts; `ng test --no-watch` (34 pruebas) y `ng build` pasan.
 - [ ] T11. (H5) Marcar avisos como leídos y mostrar cuántos quedan sin leer.
   - Aceptación: al pulsar "Marcar como leído" la tarjeta cambia de aspecto, el contador baja en 1 y sigue así tras recargar; cada alumno tiene sus propios leídos.
 - [ ] T12. (H4) Crear la página `proximas-fechas` con entregas y exámenes futuros y los días que quedan.
