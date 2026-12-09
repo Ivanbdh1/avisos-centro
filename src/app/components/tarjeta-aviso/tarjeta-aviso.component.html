@@ -2,6 +2,7 @@
 <article
   class="tarjeta caja-pop"
   [class.urgente]="aviso().urgente"
+  [class.leido]="leido()"
   [style.--color-tipo]="'var(--tipo-' + aviso().tipo + ')'"
   [style.--tinte-tipo]="'var(--tinte-' + aviso().tipo + ')'"
 >
@@ -39,4 +40,20 @@
       Publicado el <time [attr.datetime]="aviso().fechaPublicacion">{{ aviso().fechaPublicacion | date: 'd MMM y' }}</time>
     </li>
   </ul>
+
+  @if (puedeMarcarLeido()) {
+    @if (leido()) {
+      <p class="estado-leido"><app-icono nombre="check" [tamano]="20" /> Leído</p>
+    } @else {
+      <button
+        type="button"
+        class="boton boton-leido"
+        [attr.aria-label]="'Marcar como leído: ' + aviso().titulo"
+        (click)="alMarcarLeido.emit(aviso().id)"
+      >
+        <app-icono nombre="check" [tamano]="20" />
+        Marcar como leído
+      </button>
+    }
+  }
 </article>

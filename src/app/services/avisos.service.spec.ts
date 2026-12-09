@@ -84,4 +84,19 @@ describe('AvisosService', () => {
     expect(servicio.avisos().some((a) => a.titulo === 'Nuevo')).toBe(true);
     httpMock.verify(); // no se pidió avisos.json otra vez
   });
+
+  it('marcar como leído se guarda por usuario, solo una vez y sigue ahí al recargar', async () => {
+    const carga = servicio.cargarDatos();
+    responderJson(true);
+    await carga;
+    servicio.marcarLeido(7, 2);
+    servicio.marcarLeido(7, 2); // repetido: no se duplica
+    expect(servicio.leidos().length).toBe(1);
+    expect(servicio.leidos()[0].fechaLectura).toBe(fechaHoy());
+    expect(servicio.estaLeido(7, 2)).toBe(true);
+    expect(servicio.estaLeido(8, 2)).toBe(false); // otro alumno no lo ha leído
+
+    crearServicio(); // "recargar"
+    expect(servicio.estaLeido(7, 2)).toBe(true);
+  });
 });

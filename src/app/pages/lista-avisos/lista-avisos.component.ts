@@ -3,6 +3,7 @@ import { FiltroAvisos } from '../../components/filtro-avisos/filtro-avisos.compo
 import { TarjetaAviso } from '../../components/tarjeta-aviso/tarjeta-aviso.component';
 import { TipoAviso } from '../../models/aviso';
 import { AvisosService } from '../../services/avisos.service';
+import { SesionService } from '../../services/sesion.service';
 
 // Pantalla principal: todos los avisos del centro, el más reciente primero (H1)
 @Component({
@@ -13,6 +14,7 @@ import { AvisosService } from '../../services/avisos.service';
 })
 export class ListaAvisos implements OnInit {
   protected readonly avisosService = inject(AvisosService);
+  protected readonly sesion = inject(SesionService);
 
   // Filtros elegidos (null = sin filtrar)
   protected readonly moduloElegido = signal<number | null>(null);
@@ -27,9 +29,32 @@ export class ListaAvisos implements OnInit {
     }),
   );
 
+  // Cuántos avisos (de todos) le quedan por leer al usuario actual
+  protected readonly sinLeer = computed(() => {
+    const usuario = this.sesion.usuario();
+    if (!usuario) {
+      return 0;
+    }
+    return this.avisosService.avisos().filter((a) => !this.avisosService.estaLeido(usuario.id, a.id)).length;
+  });
+
   // Al abrir la pantalla se cargan los datos
   ngOnInit(): void {
     this.avisosService.cargarDatos();
+  }
+
+  // ¿El usuario actual ha leído este aviso?
+  estaLeido(idAviso: number): boolean {
+    const usuario = this.sesion.usuario();
+    return usuario ? this.avisosService.estaLeido(usuario.id, idAviso) : false;
+  }
+
+  // El alumno pulsa "Marcar como leído" en una tarjeta
+  marcarLeido(idAviso: number): void {
+    const usuario = this.sesion.usuario();
+    if (usuario) {
+      this.avisosService.marcarLeido(usuario.id, idAviso);
+    }
   }
 
   // Deja la lista sin filtros

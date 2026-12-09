@@ -26,3 +26,4 @@ firma esa tarea (se rota entre los 5 integrantes).
 ## Sesión 4 · 2026-12-09 · Filtros y urgentes (T9 a T11)
 - T9: componente `filtro-avisos` con `ng generate` (desplegable de módulo, botones de tipo con su color y `aria-pressed`, "Quitar filtros") y filtrado en `lista-avisos`. Salió a la primera; la skill `testing-angular` (esperar a las promesas) evitó repetir el fallo de T7 en las pruebas nuevas.
 - T10: etiqueta roja "URGENTE" con icono (no solo color), sombra roja y pulso suave en `tarjeta-aviso`; el pulso se apaga con `prefers-reduced-motion` (regla global de `styles.css`).
+- T11: leídos por usuario en `AvisosService` (`localStorage`), botón "Marcar como leído" solo para alumnado, tarjeta leída con otro aspecto y contador "Te quedan N avisos sin leer". Las 5 pruebas nuevas pasaron a la primera.
