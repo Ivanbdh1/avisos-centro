@@ -66,7 +66,8 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 
 ## Fase 5. Cierre
 
-- [ ] T17. Escribir el `README.md` con cómo instalar y arrancar la aplicación.
+- [x] T17. Escribir el `README.md` con cómo instalar y arrancar la aplicación.
   - Aceptación: siguiendo solo el README desde una carpeta limpia (`npm install` y `ng serve`) la aplicación arranca.
+  - Comprobado: clon limpio desde GitHub (`gh repo clone`) siguiendo solo el README: `npm install` termina (solo avisos de scripts opcionales), `ng test --no-watch` 59 pruebas, `ng build` sin errores y `ng serve` (puerto 4300) responde 200 en la página, `datos/avisos.json` y las fuentes; en el navegador, como primera visita, empieza en `/entrar`, al elegir a Lucía salen 16 avisos y 0 errores en consola.
 - [ ] T18. Revisión final: completar `SKILLS.md` y `DIARIO.md` y comprobarlo todo.
   - Aceptación: `ng test --no-watch` y `ng build` pasan, el recorrido completo de H1–H5 funciona sin errores en consola y `SKILLS.md` indica el efecto real de cada skill.

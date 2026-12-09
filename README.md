@@ -1,59 +1,102 @@
 # AvisosCentro
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Aplicación web hecha con **Angular** que reúne en un solo sitio los avisos del instituto: cambios de aula u horario,
+profesorado ausente, fechas de entrega y de exámenes. El profesor publica el aviso una vez y el alumno lo ve ordenado
+por fecha, filtrado por módulo y con los urgentes destacados.
 
-## Development server
+> Proyecto de 2º de DAW (Itinerario para la empleabilidad, Práctica 3: *Desarrollando el proyecto con IA*).
+> Todos los datos de ejemplo (personas, módulos y avisos) son **inventados**.
 
-To start a local development server, run:
+**Equipo (Detectives de Necesidades):** Iván Bosch de Haro, Antonio Cantón Sanz, Manuel Ruiz Salvador,
+Fernando Delgado Alaminos y Pablo Enrique Rodríguez.
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Qué necesitas instalado
 
-## Code scaffolding
+| Herramienta | Versión con la que se ha hecho |
+|---|---|
+| [Node.js](https://nodejs.org) | 24.21.0 |
+| npm | 11.19.0 (viene con Node.js) |
+| Angular CLI | 22.1.8 |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Si no tienes Angular CLI: `npm install -g @angular/cli@22`. Puedes comprobarlo con `ng version`.
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Cómo instalarla y arrancarla
 
 ```bash
-ng build
+git clone https://github.com/Ivanbdh1/avisos-centro.git
+cd avisos-centro
+npm install      # solo la primera vez
+ng serve         # arranca la aplicación
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Abre el navegador en **http://localhost:4200**. Para parar el servidor, pulsa `Ctrl + C` en la terminal.
 
-## Running unit tests
+### Otros comandos
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Para qué | Comando |
+|---|---|
+| Ejecutar las pruebas (una vez, sin quedarse esperando) | `ng test --no-watch` |
+| Compilar la aplicación (la salida va a `dist/`) | `ng build` |
+| Crear un componente nuevo | `ng generate component components/nombre-del-componente` |
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## Cómo usarla
 
-For end-to-end (e2e) testing, run:
+No hay contraseñas. Al abrir la aplicación se elige un **usuario de ejemplo**:
 
-```bash
-ng e2e
-```
+| Usuario | Rol | Qué puede hacer |
+|---|---|---|
+| Lucía Navarro Gil, Hugo Ramírez Sanz, Carmen Ortiz Lara | Alumnado | Ver los avisos, filtrarlos, ver las próximas fechas y marcar avisos como leídos |
+| Marta Soler Vidal, Javier Peña Ortega | Profesorado | Lo anterior (sin marcar leídos) y además publicar avisos, y editar o borrar **los suyos** |
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Recorrido de las historias de usuario:
 
-## Additional Resources
+1. **H1 · Ver todos los avisos:** pantalla principal (`/`), ordenados del más reciente al más antiguo.
+2. **H2 · Publicar un aviso:** entra como profesor y pulsa *Publicar aviso*.
+3. **H3 · Filtrar:** en la pantalla principal, por módulo y por tipo.
+4. **H4 · Próximas fechas:** menú *Próximas fechas* (entregas y exámenes con los días que quedan).
+5. **H5 · Urgentes y leídos:** los avisos urgentes llevan la etiqueta **URGENTE**; el alumnado pulsa *Marcar como leído*.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Dónde se guardan los datos
+
+No hay servidor ni base de datos. Los avisos de ejemplo están en `public/datos/*.json`. Los cambios (avisos nuevos,
+editados o borrados, avisos leídos y usuario elegido) se guardan en el **`localStorage` del navegador**, así que
+solo se ven en ese navegador.
+
+Para **volver a los datos de ejemplo** (por ejemplo antes de una demo), abre las herramientas del navegador (`F12`),
+pestaña *Consola*, escribe `localStorage.clear()` y recarga la página.
+
+> Las fechas de las entregas y exámenes de ejemplo van de diciembre de 2026 a enero de 2027. La pantalla
+> *Próximas fechas* solo muestra las que todavía no han pasado.
+
+---
+
+## Cómo está organizado el código
+
+| Carpeta | Qué contiene |
+|---|---|
+| `public/datos/` | Datos de ejemplo: `avisos.json`, `modulos.json`, `usuarios.json` |
+| `public/fonts/` | Fuentes Inter y Bricolage Grotesque, alojadas en local |
+| `src/app/components/` | `cabecera`, `tarjeta-aviso`, `filtro-avisos`, `icono` |
+| `src/app/pages/` | `entrar`, `lista-avisos`, `publicar-aviso`, `proximas-fechas` |
+| `src/app/services/` | `avisos.service`, `sesion.service` y las guardias de ruta |
+| `src/app/models/` | `Aviso`, `Usuario`, `Modulo`, `AvisoLeido` |
+| `src/styles.css` | Estilos globales (colores, tipografía, piezas reutilizables) |
+
+---
+
+## Cómo se ha trabajado (con IA)
+
+El desarrollo lo ha hecho un agente de IA (Claude Code) dirigido por el equipo con estos ficheros:
+
+| Fichero | Qué es |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Instrucciones permanentes para el agente: proyecto, tecnologías, normas, comandos y reglas |
+| [`plan.md`](plan.md) | Las 18 tareas del proyecto, con su criterio de aceptación y lo que se comprobó en cada una |
+| [`SKILLS.md`](SKILLS.md) | Skills usadas (en `.claude/skills/`) y su efecto real |
+| [`DIARIO.md`](DIARIO.md) | Diario de desarrollo: qué se hizo, qué falló y qué reglas se añadieron |
