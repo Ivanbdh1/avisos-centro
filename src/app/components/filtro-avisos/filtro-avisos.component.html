@@ -1,0 +1,39 @@
+<section class="filtros caja-pop" aria-label="Filtrar avisos">
+  <div class="campo">
+    <label for="filtro-modulo">Módulo</label>
+    <select id="filtro-modulo" (change)="elegirModulo($any($event.target).value)">
+      <option value="" [selected]="moduloElegido() === null">Todos los módulos</option>
+      @for (modulo of modulos(); track modulo.id) {
+        <option [value]="modulo.id" [selected]="moduloElegido() === modulo.id">{{ modulo.nombre }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <span id="titulo-tipos" class="etiqueta-campo">Tipo de aviso</span>
+    <ul class="tipos" aria-labelledby="titulo-tipos">
+      @for (tipo of tipos; track tipo) {
+        <li>
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="tipoElegido() === tipo"
+            [style.--color-tipo]="'var(--tipo-' + tipo + ')'"
+            [style.--tinte-tipo]="'var(--tinte-' + tipo + ')'"
+            (click)="elegirTipo(tipo)"
+          >
+            <app-icono [nombre]="tipo" [tamano]="18" />
+            {{ etiquetas[tipo] }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="resumen">
+    <p role="status">Mostrando <strong>{{ mostrados() }}</strong> de {{ total() }} avisos</p>
+    @if (hayFiltros()) {
+      <button type="button" class="boton boton-claro" (click)="quitarFiltros()">Quitar filtros</button>
+    }
+  </div>
+</section>

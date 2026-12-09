@@ -56,4 +56,51 @@ describe('ListaAvisos', () => {
     await fixture.whenStable();
     expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')).not.toBeNull();
   });
+
+  // Carga los datos de prueba y espera a que se pinten
+  async function cargarDatosDePrueba() {
+    httpMock.expectOne('datos/modulos.json').flush([
+      { id: 1, nombre: 'Módulo de prueba', curso: '2º DAW' },
+      { id: 2, nombre: 'Otro módulo', curso: '2º DAW' },
+    ]);
+    httpMock.expectOne('datos/usuarios.json').flush([]);
+    httpMock.expectOne('datos/avisos.json').flush(avisosDePrueba);
+    await esperarCarga();
+    await fixture.whenStable();
+  }
+
+  const titulosPintados = () =>
+    [...(fixture.nativeElement as HTMLElement).querySelectorAll('app-tarjeta-aviso h3')].map((h) => h.textContent);
+
+  it('filtrar por módulo muestra solo sus avisos; añadir un tipo reduce más; quitar filtros los muestra todos', async () => {
+    await cargarDatosDePrueba();
+    const html = fixture.nativeElement as HTMLElement;
+
+    const select = html.querySelector('select') as HTMLSelectElement;
+    select.value = '1';
+    select.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    expect(titulosPintados()).toEqual(['Reciente', 'Medio']); // los 2 del módulo 1
+
+    const chipAusencia = [...html.querySelectorAll<HTMLButtonElement>('.chip')].find((c) => c.textContent?.includes('Ausencia'))!;
+    chipAusencia.click();
+    await fixture.whenStable();
+    expect(titulosPintados()).toEqual(['Reciente']);
+
+    const quitar = [...html.querySelectorAll<HTMLButtonElement>('.filtros button')].find((b) => b.textContent?.includes('Quitar filtros'))!;
+    quitar.click();
+    await fixture.whenStable();
+    expect(titulosPintados()).toEqual(['Reciente', 'Medio', 'Antiguo']);
+  });
+
+  it('si ningún aviso cumple los filtros muestra un mensaje', async () => {
+    await cargarDatosDePrueba();
+    const html = fixture.nativeElement as HTMLElement;
+    const select = html.querySelector('select') as HTMLSelectElement;
+    select.value = '2'; // este módulo no tiene avisos de prueba
+    select.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    expect(titulosPintados()).toEqual([]);
+    expect(html.textContent).toContain('No hay avisos con esos filtros');
+  });
 });

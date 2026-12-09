@@ -36,8 +36,9 @@ Historias de usuario (H1–H5) en `AGENTS.md`, apartado 1.
 - [x] T8. Crear `sesion.service`, la página `entrar` y el componente `cabecera` para elegir usuario de ejemplo.
   - Aceptación: sin usuario elegido se redirige a `/entrar`; al elegir "alumno/a" o "profesor/a" se va a la lista y la cabecera muestra el nombre y el rol; "Salir" vuelve a `/entrar`.
   - Comprobado: en el navegador sin usuario `/` redirige a `/entrar` (5 usuarios de ejemplo); al elegir a Marta Soler (profesor) va a la lista y la cabecera muestra "Marta Soler Vidal · Profesor/a"; tras recargar sigue dentro (idUsuario=1 en localStorage); "Salir" vuelve a `/entrar`, borra el usuario y la cabecera solo muestra el logotipo; 0 errores en consola; pruebas de sesion.service, sesion.guard, entrar y cabecera; `ng test --no-watch` (28 pruebas) y `ng build` pasan.
-- [ ] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.
+- [x] T9. (H3) Crear el componente `filtro-avisos` y filtrar la lista por módulo y por tipo.
   - Aceptación: con los datos de ejemplo, filtrar por un módulo muestra solo sus avisos; combinarlo con un tipo reduce más la lista; "Quitar filtros" los muestra todos.
+  - Comprobado: en el navegador, entrando como alumna: sin filtros 16 de 16 avisos; módulo "Desarrollo web en entorno cliente" → 3 (coincide con el JSON); + tipo Examen → 1 ("Examen de JavaScript y DOM"); "Quitar filtros" → 16; contador "Mostrando N de 16 avisos"; 0 errores en consola; pruebas de filtro-avisos (3) y de la lista con filtros (2); `ng test --no-watch` (33 pruebas) y `ng build` pasan.
 - [ ] T10. (H5) Destacar los avisos urgentes con etiqueta "URGENTE" e icono.
   - Aceptación: los 3 avisos urgentes de los datos muestran el texto "URGENTE" con icono (no solo color) y los demás no.
 - [ ] T11. (H5) Marcar avisos como leídos y mostrar cuántos quedan sin leer.
