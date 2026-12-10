@@ -18,12 +18,12 @@ firma esa tarea (se rota entre los 5 integrantes).
 - T4: datos de ejemplo inventados (16 avisos, 6 módulos, 5 usuarios) y una prueba que comprueba que siguen el modelo. **Hueco detectado:** la ficha dice "sus módulos" pero no hay relación profesor–módulo; se aclaró en `AGENTS.md` (apartado 4) que puede publicar en cualquier módulo y solo edita/borra lo suyo.
 - T5: `AvisosService` creado con `ng generate service`. El CLI pone la clase como `Avisos` (sin sufijo `Service`) aunque el archivo sea `avisos.service.ts`; se renombró a mano a `AvisosService`. Prueba con `HttpTestingController` siguiendo la skill `testing-angular`.
 
-## Sesión 3 · 2026-12-09 · Funcionalidades H1 (T6 y T7)
+## Sesión 3 · 2026-12-09 · Lista de avisos y entrada (T6 a T8)
 - T6: componentes `icono` y `tarjeta-aviso` creados con `ng generate`. El CLI da nombre de clase sin sufijo (`TarjetaAviso`, `Icono`) aunque los archivos lleven `.component`; se dejó así en componentes y páginas y se documentó en `AGENTS.md`. Fechas en español con `registerLocaleData` + `LOCALE_ID`.
 - T7: página `lista-avisos` con rutas. **Fallo del agente en las pruebas:** la primera versión de `lista-avisos.component.spec.ts` fallaba (2 pruebas) porque `fixture.whenStable()` no espera a las promesas del servicio (`Promise.all`): la lista aparecía vacía. Solución: esperar un ciclo de eventos (`setTimeout 0`) antes de comprobar; se anotó en la skill `testing-angular`. Se mejoró también el formato de fecha ("sábado 12 de diciembre de 2026") al verlo en pantalla. Comprobación a 360 px con un iframe, porque la ventana del navegador de pruebas no se puede estrechar.
 - T8: `sesion.service`, `sesion.guard`, página `entrar` y componente `cabecera` con `ng generate`. Todo funcionó a la primera en pruebas y navegador (28 pruebas). Al revisar en el navegador una consulta mía mezcló la clase `.usuario` de la cabecera con la de los botones de `entrar` (falso positivo, se acotó la consulta).
 
-## Sesión 4 · 2026-12-09 · Filtros y urgentes (T9 a T11)
+## Sesión 4 · 2026-12-09 · Filtros, urgentes y próximas fechas (T9 a T12)
 - T9: componente `filtro-avisos` con `ng generate` (desplegable de módulo, botones de tipo con su color y `aria-pressed`, "Quitar filtros") y filtrado en `lista-avisos`. Salió a la primera; la skill `testing-angular` (esperar a las promesas) evitó repetir el fallo de T7 en las pruebas nuevas.
 - T10: etiqueta roja "URGENTE" con icono (no solo color), sombra roja y pulso suave en `tarjeta-aviso`; el pulso se apaga con `prefers-reduced-motion` (regla global de `styles.css`).
 - T11: leídos por usuario en `AvisosService` (`localStorage`), botón "Marcar como leído" solo para alumnado, tarjeta leída con otro aspecto y contador "Te quedan N avisos sin leer". Las 5 pruebas nuevas pasaron a la primera.
@@ -49,15 +49,15 @@ firma esa tarea (se rota entre los 5 integrantes).
 
 ## Reparto de la presentación
 
-Presentación: `Presentación AvisosCentro - Práctica 3.pptx` (12 diapositivas, 15 minutos). Cada integrante cuenta un bloque seguido, para que nadie tenga que saltar de una parte a otra. Los tiempos son aproximados.
+Presentación: `Presentación AvisosCentro - Práctica 3.pptx` (12 diapositivas, 15 minutos). Cada integrante cuenta un bloque seguido, para que nadie tenga que saltar de una parte a otra. Los tiempos son aproximados y suman los 15 minutos.
 
 | Quién | Diapositivas | Qué cuenta | Tiempo |
 |---|---|---|---|
-| Iván Bosch de Haro | 1, 2 y 3 | Portada, la necesidad (avisos por todas partes) y las 5 historias de usuario | 3 min |
+| Iván Bosch de Haro | 1, 2 y 3 | Portada, la necesidad (avisos por todas partes) y las 5 historias de usuario | 2 min |
 | Antonio Cantón Sanz | 4, 5 y 6 | `AGENTS.md`: sus 12 apartados, las reglas del agente y las reglas 13 y 14 que añadimos | 3 min |
 | Manuel Ruiz Salvador | 7, 8 y 9 | `plan.md`: las 18 tareas, los 6 pasos de trabajo con el agente, la tarea que salió bien (T8) y la que falló (T16) | 3 min |
 | Fernando Delgado Alaminos | 10 y demo (H4 y H2) | Las 4 skills y su efecto real; en la demo, próximas fechas y publicar un aviso como Marta | 4 min |
-| Pablo Enrique Rodríguez | Demo (H1, H3 y H5) y 12 | Maneja el ordenador: arranca la app, lista, filtro y urgentes/leídos; después cierra con las conclusiones | 4 min |
+| Pablo Enrique Rodríguez | Demo (H1, H3 y H5) y 12 | Maneja el ordenador: arranca la app, lista, filtro y urgentes/leídos; después cierra con las conclusiones | 3 min |
 
 Orden de la demo (diapositiva 11): Pablo arranca con `ng serve` y enseña H1, H3 y H5; Fernando sigue con H4 y H2; Pablo vuelve para el cierre.
 
